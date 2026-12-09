@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0C" />
+  <meta name="robots" content="noindex" />
+  <title>Admin · Agenda · Nova Vida Botafogo</title>
+  <link rel="icon" type="image/png" href="assets/icone.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin">
+
+<header class="topo">
+  <a href="./" aria-label="Ver a página pública da agenda">
+    <img src="assets/logo.png" alt="Nova Vida Botafogo" />
+  </a>
+  <nav class="topo__acoes" id="topo-acoes" hidden>
+    <a class="topo__link" href="./" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i><span class="rotulo">Página pública</span></a>
+    <button class="btn-mini" id="btn-sair"><i class="fa-solid fa-right-from-bracket"></i><span class="rotulo">Sair</span></button>
+  </nav>
+</header>
+
+<main class="page">
+
+  <!-- Login -->
+  <section class="tela" id="tela-login" hidden>
+    <form class="painel login" id="form-login" novalidate>
+      <span class="kicker">Agenda · admin</span>
+      <h1 class="titulo-painel">Entrar</h1>
+      <label class="campo">E-mail
+        <input type="email" id="login-email" autocomplete="username" required />
+      </label>
+      <label class="campo">Senha
+        <input type="password" id="login-senha" autocomplete="current-password" required />
+      </label>
+      <p class="erro" id="login-erro" role="alert" hidden></p>
+      <button class="btn btn-ouro" type="submit" id="login-btn">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Conta sem permissão -->
+  <section class="tela" id="tela-negado" hidden>
+    <div class="painel login">
+      <span class="kicker">Agenda · admin</span>
+      <h1 class="titulo-painel">Esta conta não é administradora</h1>
+      <p class="texto-dim">Você entrou como <b id="negado-email"></b>. Peça para incluírem este e-mail na lista de administradores, ou entre com outra conta.</p>
+      <button class="btn btn-vidro" id="negado-sair">Entrar com outra conta</button>
+    </div>
+  </section>
+
+  <!-- Editor do mês -->
+  <section class="tela" id="tela-editor" hidden>
+    <section class="abertura">
+      <div>
+        <span class="kicker">Agenda · admin</span>
+        <h1 class="titulo-mes" id="titulo">—</h1>
+      </div>
+      <div class="setas">
+        <button class="seta" id="anterior" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="seta" id="proximo" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <p class="resumo" id="resumo"></p>
+    </section>
+    <nav class="meses" id="meses" aria-label="Meses"></nav>
+    <div class="barra-admin">
+      <button class="btn btn-vidro" id="btn-importar"><i class="fa-solid fa-file-excel"></i> Importar planilha</button>
+    </div>
+    <p class="aviso" id="aviso" hidden></p>
+    <div id="lista" class="lista-admin"></div>
+  </section>
+
+  <!-- Importar planilha -->
+  <section class="tela" id="tela-importar" hidden>
+    <div class="abertura">
+      <div>
+        <span class="kicker">Agenda · admin</span>
+        <h1 class="titulo-mes">Importar planilha</h1>
+      </div>
+      <div class="setas"><button class="seta" id="imp-voltar" aria-label="Voltar para a agenda"><i class="fa-solid fa-xmark"></i></button></div>
+      <p class="resumo">Uma aba por mês, com as colunas Data, Programação, Horário e Descrição.</p>
+    </div>
+    <label class="painel arquivo" id="imp-escolher">
+      <i class="fa-solid fa-file-arrow-up"></i>
+      <span id="imp-nome">Escolher arquivo .xlsx</span>
+      <input type="file" id="imp-arquivo" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+    </label>
+    <p class="erro" id="imp-erro" role="alert" hidden></p>
+    <div id="imp-previa" hidden>
+      <p class="aviso" id="imp-substituir" hidden></p>
+      <ul class="lista-avisos" id="imp-avisos"></ul>
+      <div class="painel tabela-wrap">
+        <table class="tabela">
+          <thead><tr><th>Mês</th><th>Dias</th><th>Itens</th><th class="col-amostra">Amostra</th></tr></thead>
+          <tbody id="imp-tabela"></tbody>
+          <tfoot><tr><th>Total</th><th id="imp-tot-dias"></th><th id="imp-tot-itens"></th><th class="col-amostra"></th></tr></tfoot>
+        </table>
+      </div>
+      <div class="barra-admin">
+        <button class="btn btn-ouro" id="imp-gravar"><i class="fa-solid fa-floppy-disk"></i> <span id="imp-gravar-txt">Gravar</span></button>
+        <button class="btn btn-vidro" id="imp-cancelar">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="carregando-tela" id="tela-carregando"><div class="carregando"></div></div>
+</main>
+
+<!-- Formulário de evento -->
+<dialog class="dialogo" id="dlg-evento" aria-labelledby="dlg-evento-titulo">
+  <form method="dialog" id="form-evento" novalidate>
+    <h2 id="dlg-evento-titulo">Programação</h2>
+    <label class="campo">Data
+      <input type="date" id="ev-data" required />
+    </label>
+    <label class="campo">Programação
+      <input type="text" id="ev-prog" list="sug-prog" autocomplete="off" placeholder="CULTO" />
+    </label>
+    <label class="campo">Horário
+      <input type="text" id="ev-hora" list="sug-hora" autocomplete="off" placeholder="19h30" />
+    </label>
+    <label class="campo">Descrição <small>(aparece como destaque; sozinha, vira o título do dia)</small>
+      <input type="text" id="ev-desc" autocomplete="off" placeholder="CEIA DO SENHOR" />
+    </label>
+    <p class="erro" id="ev-erro" role="alert" hidden></p>
+    <div class="dialogo__botoes">
+      <button class="btn btn-vidro" type="button" id="ev-cancelar">Cancelar</button>
+      <button class="btn btn-ouro" type="submit" id="ev-salvar">Salvar</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="sug-prog"></datalist>
+<datalist id="sug-hora"></datalist>
+
+<!-- Confirmação -->
+<dialog class="dialogo" id="dlg-confirmar" aria-labelledby="dlg-confirmar-texto">
+  <p id="dlg-confirmar-texto"></p>
+  <div class="dialogo__botoes">
+    <button class="btn btn-vidro" type="button" id="conf-nao">Cancelar</button>
+    <button class="btn btn-perigo" type="button" id="conf-sim">Apagar</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

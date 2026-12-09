@@ -232,8 +232,8 @@ a { color: var(--gold-hi); }
   .item, .fixo__lista li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .exceto { grid-column: 1; }
   .fixo { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .btn-vidro .rotulo { display: none; }
-  .btn-vidro { width: 50px; padding: 0; }
+  .acoes .btn-vidro .rotulo { display: none; }
+  .acoes .btn-vidro { width: 50px; padding: 0; }
 }
 
 /* ── Celular deitado (pouca altura) ── */

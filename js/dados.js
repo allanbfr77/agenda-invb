@@ -114,26 +114,32 @@ export async function substituirAno(ano, eventos) {
 }
 
 // ── Sessão ──────────────────────────────────────────────────────────────
+// No modo de teste: qualquer senha entra, menos "errada"; e-mail começando com "nao" não é admin.
 export async function entrar(email, senha) {
-  if (modoMock) return { email };
+  if (modoMock) {
+    if (senha === 'errada') throw new Error('E-mail ou senha incorretos.');
+    sessionStorage.setItem('mock:email', email);
+    return { email };
+  }
   const { data, error } = await cliente.auth.signInWithPassword({ email, password: senha });
   if (error) throw new Error('E-mail ou senha incorretos.');
   return data.user;
 }
 
 export async function sair() {
-  if (!modoMock) await cliente.auth.signOut();
+  if (modoMock) sessionStorage.removeItem('mock:email');
+  else await cliente.auth.signOut();
 }
 
 export async function sessaoAtual() {
-  if (modoMock) return { email: 'mock@local' };
+  if (modoMock) { const email = sessionStorage.getItem('mock:email'); return email ? { email } : null; }
   const { data } = await cliente.auth.getSession();
   return data.session?.user ?? null;
 }
 
 /** A conta logada está na lista de administradores? */
 export async function ehAdmin() {
-  if (modoMock) return true;
+  if (modoMock) return !sessionStorage.getItem('mock:email')?.startsWith('nao');
   const { data, error } = await cliente.rpc('eh_admin');
   return !error && data === true;
 }
