@@ -1,0 +1,2102 @@
+[
+ {
+  "data": "2027-01-01",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-01-03",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-01-06",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-01-07",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-01-10",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-01-13",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-01-14",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-01-17",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-01-20",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO / NÃO HAVERÁ CULTO"
+ },
+ {
+  "data": "2027-01-21",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO EXCEPCIONAL, ÀS 19H30. NÃO HAVERÁ CULTO DE ORAÇÃO PELA MANHÃ."
+ },
+ {
+  "data": "2027-01-24",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-01-27",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-01-28",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-01-31",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-03",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-04",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-06",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "CARNAVAL"
+ },
+ {
+  "data": "2027-02-07",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h",
+  "descricao": "CEIA DO SENHOR / NÃO HAVERÁ EBD, CLASSE DE NOVOS CONVERTIDOS E CULTO À NOITE"
+ },
+ {
+  "data": "2027-02-08",
+  "ordem": 0,
+  "programacao": "CINEMA (IGREJA)",
+  "horario": "17h30",
+  "descricao": "CARNAVAL"
+ },
+ {
+  "data": "2027-02-09",
+  "ordem": 0,
+  "programacao": "CONFRATERNIZAÇÃO",
+  "horario": "10h",
+  "descricao": "LOCAL: A SER DEFINIDO"
+ },
+ {
+  "data": "2027-02-10",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-02-11",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-13",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS / PLANEJAMENTO PÁSCOA"
+ },
+ {
+  "data": "2027-02-14",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": "INÍCIO DAS ATIVIDADES"
+ },
+ {
+  "data": "2027-02-14",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "INÍCIO DOS ENSAIOS - PÁSCOA"
+ },
+ {
+  "data": "2027-02-14",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": "INÍCIO DA CLASSE"
+ },
+ {
+  "data": "2027-02-17",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-18",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-21",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-21",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-21",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-22",
+  "ordem": 0,
+  "programacao": "JEJUM DA EDIFICAÇÃO",
+  "horario": null,
+  "descricao": "INÍCIO DO JEJUM DA EDIFICAÇÃO"
+ },
+ {
+  "data": "2027-02-24",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-02-25",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-26",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE CASADOS",
+  "horario": "19h45",
+  "descricao": "PRIMEIRO ENCONTRO DE CASADOS DO ANO"
+ },
+ {
+  "data": "2027-02-28",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-28",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-02-28",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-03",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-04",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-06",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS"
+ },
+ {
+  "data": "2027-03-07",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-07",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-03-07",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-08",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "DIA INTERNACIONAL DAS MULHERES"
+ },
+ {
+  "data": "2027-03-10",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-03-11",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-14",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-14",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "TÉRMINO JEJUM DA EDIFICAÇÃO"
+ },
+ {
+  "data": "2027-03-14",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-17",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-18",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-20",
+  "ordem": 0,
+  "programacao": "CHÁ DAS MULHERES",
+  "horario": "17h",
+  "descricao": "PRIMEIRO CULTO FEMININO E CONFRATERNIZAÇÃO"
+ },
+ {
+  "data": "2027-03-21",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-21",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-21",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-24",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-25",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-26",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-03-28",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-28",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "APRESENTAÇÃO - PÁSCOA (MANHÃ)"
+ },
+ {
+  "data": "2027-03-28",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-03-29",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE AMIGAS",
+  "horario": "19h",
+  "descricao": "PRIMEIRA REUNIÃO DO ANO"
+ },
+ {
+  "data": "2027-03-29",
+  "ordem": 1,
+  "programacao": "ENCONTRO DE GUERREIROS",
+  "horario": "19h",
+  "descricao": "PRIMEIRA REUNIÃO DO ANO"
+ },
+ {
+  "data": "2027-03-31",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-04-01",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-03",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS / PLANEJAMENTO DIA DAS MÃES"
+ },
+ {
+  "data": "2027-04-04",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-04",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-04-04",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": "INÍCIO ENSAIO - DIA DAS MÃES"
+ },
+ {
+  "data": "2027-04-07",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-08",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-11",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-11",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "ALMOÇO COM A FAMÍLIA NOVA VIDA"
+ },
+ {
+  "data": "2027-04-11",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": "SEM ATIVIDADE"
+ },
+ {
+  "data": "2027-04-14",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-04-15",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-18",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-18",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-18",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-21",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-04-22",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-23",
+  "ordem": 0,
+  "programacao": "BATISMO / LUAU",
+  "horario": "20h",
+  "descricao": "PRAIA DA URCA"
+ },
+ {
+  "data": "2027-04-25",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-25",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-25",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-04-26",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE AMIGAS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-04-26",
+  "ordem": 1,
+  "programacao": "ENCONTRO DE GUERREIROS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-04-28",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-04-29",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-01",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-05-02",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-02",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-05-02",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-05",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-06",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-08",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS"
+ },
+ {
+  "data": "2027-05-09",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-09",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "APRESENTAÇÃO - DIA DAS MÃES (NOITE)"
+ },
+ {
+  "data": "2027-05-09",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": null,
+  "descricao": "SEM ATIVIDADE"
+ },
+ {
+  "data": "2027-05-12",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-05-13",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-16",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-16",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-16",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-19",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-20",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-23",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-23",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-23",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-26",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-05-27",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-28",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE CASADOS",
+  "horario": "19h45",
+  "descricao": "SEGUNDO ENCONTRO DE CASADOS DO ANO"
+ },
+ {
+  "data": "2027-05-30",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-30",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-30",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-05-31",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE AMIGAS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-05-31",
+  "ordem": 1,
+  "programacao": "ENCONTRO DE GUERREIROS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-06-02",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-03",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-05",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS / PLANEJAMENTO DIA DOS PAIS"
+ },
+ {
+  "data": "2027-06-06",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-06",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR / INÍCIO ENSAIO - DIA DOS PAIS"
+ },
+ {
+  "data": "2027-06-06",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-09",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-06-10",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-11",
+  "ordem": 0,
+  "programacao": "JANTAR DOS CASADOS",
+  "horario": "19h30",
+  "descricao": "DIA DOS NAMORADOS"
+ },
+ {
+  "data": "2027-06-13",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-13",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "DIA DO PASTOR"
+ },
+ {
+  "data": "2027-06-13",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-16",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-17",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-20",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-20",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-20",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-23",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-24",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-25",
+  "ordem": 0,
+  "programacao": "CULTO DAS MULHERES",
+  "horario": "19h30",
+  "descricao": "SEGUNDO CULTO FEMININO"
+ },
+ {
+  "data": "2027-06-27",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-27",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-27",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-06-28",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE AMIGAS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-06-28",
+  "ordem": 1,
+  "programacao": "ENCONTRO DE GUERREIROS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-06-30",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-07-01",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-03",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS"
+ },
+ {
+  "data": "2027-07-04",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-04",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-07-04",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-07",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-08",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-11",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-11",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-11",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-14",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-07-15",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-18",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "RECESSO EBD / NOVOS CONVERTIDOS"
+ },
+ {
+  "data": "2027-07-21",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-22",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-07-25",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "RECESSO EBD / NOVOS CONVERTIDOS"
+ },
+ {
+  "data": "2027-07-26",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "RECESSO (ENCONTRO DAS AMIGAS E DOS GUERREIROS)"
+ },
+ {
+  "data": "2027-07-28",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-07-29",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-01",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-01",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR / ÍNICIO ENSAIO DIA DAS CRIANÇAS"
+ },
+ {
+  "data": "2027-08-01",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-04",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-05",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-07",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS/PLANEJAMENTO DIA DAS CRIANÇAS"
+ },
+ {
+  "data": "2027-08-08",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-08",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "APRESENTAÇÃO - DIA DOS PAIS (MANHÃ)"
+ },
+ {
+  "data": "2027-08-08",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": null,
+  "descricao": null
+ },
+ {
+  "data": "2027-08-09",
+  "ordem": 0,
+  "programacao": "JEJUM DA EDIFICAÇÃO",
+  "horario": null,
+  "descricao": "INÍCIO DO JEJUM DA EDIFICAÇÃO"
+ },
+ {
+  "data": "2027-08-11",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-08-12",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-15",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-15",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-15",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-18",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-19",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-20",
+  "ordem": 0,
+  "programacao": "BATISMO / LUAU",
+  "horario": "20h",
+  "descricao": "PRAIA DA URCA"
+ },
+ {
+  "data": "2027-08-22",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-22",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-22",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-25",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-08-26",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-27",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE CASADOS",
+  "horario": "19h45",
+  "descricao": "TERCEIRO ENCONTRO DE CASADOS DO ANO"
+ },
+ {
+  "data": "2027-08-29",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-29",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "TÉRMINO JEJUM DA EDIFICAÇÃO"
+ },
+ {
+  "data": "2027-08-29",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-08-30",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE AMIGAS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-08-30",
+  "ordem": 1,
+  "programacao": "ENCONTRO DE GUERREIROS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-09-01",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-02",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-04",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS"
+ },
+ {
+  "data": "2027-09-05",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-05",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-09-05",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-07",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-09-08",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-09-09",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-12",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-12",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-12",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-14",
+  "ordem": 0,
+  "programacao": "ANIVERSÁRIO",
+  "horario": null,
+  "descricao": "PRA. SÔNIA"
+ },
+ {
+  "data": "2027-09-15",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-16",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-18",
+  "ordem": 0,
+  "programacao": "ANIVERSÁRIO",
+  "horario": null,
+  "descricao": "PR. LUIZ CARLOS"
+ },
+ {
+  "data": "2027-09-19",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-19",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-19",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-22",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-23",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-25",
+  "ordem": 0,
+  "programacao": "CULTO DAS MULHERES",
+  "horario": "17h",
+  "descricao": "TERCEIRO CULTO FEMININO"
+ },
+ {
+  "data": "2027-09-26",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-26",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-26",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-09-27",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE AMIGAS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-09-27",
+  "ordem": 1,
+  "programacao": "ENCONTRO DE GUERREIROS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-09-29",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-09-30",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-02",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS / PLANEJAMENTO NATAL"
+ },
+ {
+  "data": "2027-10-03",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-03",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-10-03",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-06",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-07",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-10",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-10",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "APRESENTAÇÃO - DIA DAS CRIANÇAS (NOITE)"
+ },
+ {
+  "data": "2027-10-10",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-12",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-10-13",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-10-14",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-17",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-17",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "INÍCIO ENSAIO - NATAL"
+ },
+ {
+  "data": "2027-10-17",
+  "ordem": 2,
+  "programacao": "ALMOÇO",
+  "horario": "12h",
+  "descricao": "ALMOÇO COM A FAMÍLIA NOVA VIDA"
+ },
+ {
+  "data": "2027-10-17",
+  "ordem": 3,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": "SEM ATIVIDADE"
+ },
+ {
+  "data": "2027-10-20",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-21",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-24",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-24",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-24",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-25",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE AMIGAS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-10-25",
+  "ordem": 1,
+  "programacao": "ENCONTRO DE GUERREIROS",
+  "horario": "19h",
+  "descricao": "REUNIÃO MENSAL"
+ },
+ {
+  "data": "2027-10-27",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-10-28",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-31",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-10-31",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "DIA DA REFORMA PROTESTANTE"
+ },
+ {
+  "data": "2027-10-31",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-02",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-11-03",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-04",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-06",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS / PLANEJAMENTO AGENDA 2028"
+ },
+ {
+  "data": "2027-11-07",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-07",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-11-07",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-10",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-11-11",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-14",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-14",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-14",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-15",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-11-17",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-18",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-20",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "FERIADO"
+ },
+ {
+  "data": "2027-11-21",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-21",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-21",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-24",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-11-25",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-26",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE CASADOS",
+  "horario": "19h45",
+  "descricao": "ÚLTIMO ENCONTRO DE CASADOS DO ANO"
+ },
+ {
+  "data": "2027-11-28",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-28",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-28",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-11-29",
+  "ordem": 0,
+  "programacao": "ENCONTRO DE AMIGAS",
+  "horario": "19h",
+  "descricao": "ÚLTIMA REUNIÃO DO ANO"
+ },
+ {
+  "data": "2027-11-29",
+  "ordem": 1,
+  "programacao": "ENCONTRO DE GUERREIROS",
+  "horario": "19h",
+  "descricao": "ÚLTIMA REUNIÃO DO ANO"
+ },
+ {
+  "data": "2027-12-01",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-02",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-04",
+  "ordem": 0,
+  "programacao": "CONSAGRAÇÃO",
+  "horario": "8h",
+  "descricao": "OBREIROS"
+ },
+ {
+  "data": "2027-12-05",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-05",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "CEIA DO SENHOR"
+ },
+ {
+  "data": "2027-12-05",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-08",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "NOITE DE ADORAÇÃO"
+ },
+ {
+  "data": "2027-12-09",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-10",
+  "ordem": 0,
+  "programacao": "BATISMO / LUAU",
+  "horario": "20h",
+  "descricao": "PRAIA DA URCA"
+ },
+ {
+  "data": "2027-12-12",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-12",
+  "ordem": 1,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": "DIA DA BÍBLIA"
+ },
+ {
+  "data": "2027-12-12",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-15",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-16",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-19",
+  "ordem": 0,
+  "programacao": "ESCOLA BÍBLICA DOMINICAL",
+  "horario": "8h30",
+  "descricao": "ENCERRAMENTO DAS AULAS"
+ },
+ {
+  "data": "2027-12-19",
+  "ordem": 1,
+  "programacao": "CULTO DE NATAL",
+  "horario": "10h e 19h",
+  "descricao": "APRESENTAÇÃO - NATAL (MANHÃ)"
+ },
+ {
+  "data": "2027-12-19",
+  "ordem": 2,
+  "programacao": "NOVOS CONVERTIDOS",
+  "horario": "18h",
+  "descricao": "ENCERRAMENTO DAS AULAS"
+ },
+ {
+  "data": "2027-12-22",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-23",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-25",
+  "ordem": 0,
+  "programacao": null,
+  "horario": null,
+  "descricao": "NATAL"
+ },
+ {
+  "data": "2027-12-26",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "10h e 19h",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-29",
+  "ordem": 0,
+  "programacao": "CULTO",
+  "horario": "19h30",
+  "descricao": "CULTO DE ORAÇÃO"
+ },
+ {
+  "data": "2027-12-30",
+  "ordem": 0,
+  "programacao": "CULTO DE ORAÇÃO",
+  "horario": "7h15",
+  "descricao": null
+ },
+ {
+  "data": "2027-12-31",
+  "ordem": 0,
+  "programacao": "MINI-VIGÍLIA",
+  "horario": "21h às 0h15",
+  "descricao": "CONFRATERNIZAÇÃO APÓS A MINI-VIGÍLIA"
+ }
+]
