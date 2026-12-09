@@ -194,8 +194,8 @@ a { color: var(--gold-hi); }
 .hora { font-weight: 700; font-size: 14px; color: var(--gold); font-variant-numeric: tabular-nums; padding-top: 2px; }
 .prog { font-weight: 700; font-size: 15px; line-height: 1.35; letter-spacing: .01em; overflow-wrap: break-word; hyphens: auto; }
 .dia.nota .prog { color: var(--gold-hi); }
-/* Observação: rótulo dourado em negrito e explicação opcional em cinza, sem caixa. */
-.obs-rotulo { margin-top: 4px; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--gold); overflow-wrap: break-word; }
+/* Observação: rótulo claro em semibold (o dourado fica só nos horários) e explicação opcional em cinza, sem caixa. */
+.obs-rotulo { margin-top: 4px; font-size: 13px; font-weight: 600; line-height: 1.4; color: #d9d3c7; overflow-wrap: break-word; }
 .obs-explicacao { margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--dim); overflow-wrap: break-word; }
 .secao-titulo--outros { margin-top: 4px; }
 

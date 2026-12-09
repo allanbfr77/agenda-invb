@@ -6,7 +6,7 @@ const W = 1080, H = 1920, HEAD = 210, FOOT = 122, P = 34, GAP = 20, ESCALA = 2;
 const TOPO = HEAD + 26, AREA = H - FOOT - 26 - TOPO;
 const K_MAX = 1.4, K_MIN = 0.5, K_LEGIVEL = 0.62;
 
-const COR = { escuro: '#14110E', escuro2: '#2E2822', ouro: '#E6B23E', ouroClaro: '#F6D27A', ouroSuave: '#FBF3DF', ouroTinta: '#8A5F0E', tinta: '#0B0B0C', mudo: '#6B645A', fundo: '#F6F5F1', linha: '#ECE7DC' };
+const COR = { escuro: '#14110E', escuro2: '#2E2822', ouro: '#E6B23E', ouroClaro: '#F6D27A', ouroSuave: '#FBF3DF', ouroTinta: '#8A5F0E', tinta: '#0B0B0C', mudo: '#6B645A', rotulo: '#3A352F', fundo: '#F6F5F1', linha: '#ECE7DC' };
 
 // ── Layout (puro) ───────────────────────────────────────────────────────
 /** Corte em ordem de data que deixa as duas colunas com alturas mais parecidas. */
@@ -91,7 +91,7 @@ function medirDia(ctx, d, k, colW) {
     let eh = tl.length * 32 * k;
     let rl = [], el = [];
     if (rotulo(it)) {
-      fonte(ctx, 700, 21 * k); rl = quebrar(ctx, rotulo(it), tw);
+      fonte(ctx, 600, 21 * k); rl = quebrar(ctx, rotulo(it), tw);
       eh += 6 * k + rl.length * 26 * k;
     }
     if (explicacao(it)) {
@@ -180,11 +180,11 @@ function cartao(ctx, m, x, y, w) {
     fonte(ctx, 600, 22 * k); ctx.fillStyle = COR.ouroTinta; r.hl.forEach((l, j) => ctx.fillText(l, x0, yy + 4 * k + j * 28 * k));
     fonte(ctx, 600, 26 * k); ctx.fillStyle = nota ? COR.ouroTinta : COR.tinta;
     r.tl.forEach((l, j) => ctx.fillText(l, xt, yy + j * 32 * k));
-    // Rótulo dourado em negrito e explicação cinza logo abaixo, sem caixa.
+    // Rótulo neutro em semibold e explicação cinza logo abaixo, sem caixa.
     let yo = yy + r.tl.length * 32 * k;
     if (r.rl.length) {
       yo += 6 * k;
-      fonte(ctx, 700, 21 * k); ctx.fillStyle = COR.ouroTinta;
+      fonte(ctx, 600, 21 * k); ctx.fillStyle = COR.rotulo;
       r.rl.forEach((t, j) => ctx.fillText(t, xt, yo + j * 26 * k));
       yo += r.rl.length * 26 * k;
     }
