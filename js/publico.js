@@ -4,7 +4,7 @@ import { agruparPorDia, agruparPorSemana, compactar } from './agenda.js';
 import { mesInicial, INICIO_AGENDA } from './seletor-mes.js';
 import { criarMenuMeses } from './menu-meses.js';
 import { carregarMes, mesEmCache, mesesComDados } from './dados.js';
-import { textoWhatsApp, arquivoIcs, compartilharOuBaixar } from './compartilhar.js';
+import { textoWhatsApp, arquivoIcs, compartilharOuBaixar, baixar } from './compartilhar.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -152,8 +152,8 @@ async function gerarImagem() {
     const { gerarImagem } = await import('./imagem.js');
     const { blob, legivel } = await gerarImagem(estado.dias, { ano: estado.ano, mes: estado.mes, compacto: estado.compacto });
     if (!legivel) toast('O mês está muito cheio para uma imagem bem legível. Tente o modo compacto.');
-    const r = await compartilharOuBaixar(blob, nomeArquivo('png'));
-    if (r === 'baixado' && legivel) toast('Imagem salva');
+    baixar(blob, nomeArquivo('png'));
+    if (legivel) toast('Imagem salva no aparelho');
   } catch (e) {
     console.error(e);
     toast('Não foi possível gerar a imagem.');

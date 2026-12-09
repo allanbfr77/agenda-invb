@@ -93,6 +93,11 @@ export async function compartilharOuBaixar(blob, nome) {
       if (e.name === 'AbortError') return 'cancelado';
     }
   }
+  return baixar(blob, nome);
+}
+
+/** Salva o arquivo no aparelho (pasta de downloads), sem abrir o compartilhamento. */
+export function baixar(blob, nome) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = nome;
