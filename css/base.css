@@ -257,8 +257,8 @@ a { color: var(--gold-hi); }
 }
 
 /* ── Computador: dias em duas colunas ── */
+/* ── Computador: dias numa coluna só, em ordem de cima para baixo ── */
 @media (min-width: 900px) {
-  .dias { grid-template-columns: 1fr 1fr; align-items: start; }
   .fixos { padding: 6px 24px; }
 }
 
