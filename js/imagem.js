@@ -1,70 +1,76 @@
 // Imagem do mês para o WhatsApp: 1080 × 1920, uma só, só datas com algo cadastrado.
+// Uma coluna de cartões, com colunas internas fixas: data, horário e título + observações.
 import { MESES } from './formato.js';
 import { compactar } from './agenda.js';
 
-const W = 1080, H = 1920, HEAD = 210, FOOT = 122, P = 34, GAP = 20, ESCALA = 2;
-const TOPO = HEAD + 26, AREA = H - FOOT - 26 - TOPO;
-const K_MAX = 1.4, K_MIN = 0.5, K_LEGIVEL = 0.62;
+const W = 1080, H = 1920, HEAD = 210, FOOT = 122, P = 34, ESCALA = 2;
+const TOPO = HEAD + 28, AREA = H - FOOT - 28 - TOPO;
+const K_MAX = 1, K_MIN = 0.45, K_LEGIVEL = 0.55;
+const TETO = 130;      // altura máxima de um cartão comum quando sobra espaço
+const PESO_OBS = 1.25; // cartões com rótulo e explicação ficam um pouco mais altos
 
-const COR = { escuro: '#14110E', escuro2: '#2E2822', ouro: '#E6B23E', ouroClaro: '#F6D27A', ouroSuave: '#FBF3DF', ouroTinta: '#8A5F0E', tinta: '#0B0B0C', mudo: '#6B645A', rotulo: '#3A352F', fundo: '#F6F5F1', linha: '#ECE7DC' };
+// Colunas internas do cartão (fixas, em px)
+const CW = W - 2 * P, DATA_W = 136, HORA_X = DATA_W + 28, HORA_W = 250, TIT_X = HORA_X + HORA_W, TIT_W = CW - TIT_X - 28;
+
+const COR = {
+  escuro: '#14100b', ouro: '#e0b232', ouroTinta: '#8a6508', fundo: '#f7f5ef', bege: '#f1ede1',
+  tinta: '#14100b', rotulo: '#3d382f', explicacao: '#6d675c', linha: '#ece7dc', tracejado: '#c9a64a',
+};
 
 // ── Layout (puro) ───────────────────────────────────────────────────────
-/** Corte em ordem de data que deixa as duas colunas com alturas mais parecidas. */
-function dividir(alturas, gap) {
-  const alt = (a, b) => alturas.slice(a, b).reduce((n, h, i) => n + h + (i ? gap : 0), 0);
-  const n = alturas.length;
-  let melhor = { s: n, max: alt(0, n) };
-  for (let s = 1; s < n; s++) {
-    const max = Math.max(alt(0, s), alt(s, n));
-    if (max < melhor.max || melhor.s === n) melhor = { s, max };
+/**
+ * Alturas finais dos cartões: dividem a `area`, cada um com `peso` (1 ou mais), nunca menos que o
+ * conteúdo (`naturais`) e no máximo `teto`·peso quando sobra espaço. Devolve { alturas, sobra }.
+ */
+export function distribuirAlturas(naturais, pesos, area, gap, teto = TETO) {
+  const n = naturais.length;
+  if (!n) return { alturas: [], sobra: area };
+  const em = b => naturais.map((h, i) => Math.max(h, b * pesos[i]));
+  const total = b => em(b).reduce((s, h) => s + h, 0) + gap * (n - 1);
+  let b = teto;
+  if (total(teto) > area) {
+    let lo = 0, hi = teto;
+    for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (total(m) > area) hi = m; else lo = m; }
+    b = lo;
   }
-  const idx = alturas.map((_, i) => i);
-  return { colunas: [idx.slice(0, melhor.s), idx.slice(melhor.s)], max: melhor.max };
+  const alturas = em(b);
+  return { alturas, sobra: Math.max(0, area - total(b)) };
 }
 
 /**
- * Maior escala k (de 1.4 a 0.5, passo 0.02) em que tudo cabe na área.
- * medir(k) → { fixH, alturas } já na escala k; o espaço entre cartões é 12·k.
+ * Maior escala k (de 1 a 0.45, passo 0.02) em que tudo cabe sem cortar e sem partir palavras.
+ * medir(k) → { fixH, alturas, estoura, gap }.
  */
-export function layoutImagem(medir, area = AREA) {
+export function escolherEscala(medir, area = AREA) {
   for (let i = 0; ; i++) {
     const k = Math.max(K_MIN, Math.round(K_MAX * 100 - 2 * i) / 100);
-    const { fixH, alturas } = medir(k);
-    const gap = 12 * k;
-    const { colunas, max } = dividir(alturas, gap);
-    if (fixH + max <= area || k <= K_MIN) return { k, colunas, legivel: k >= K_LEGIVEL, fixH, alturas, gap };
+    const m = medir(k);
+    const total = m.fixH + m.alturas.reduce((s, h) => s + h, 0) + m.gap * Math.max(0, m.alturas.length - 1);
+    if ((!m.estoura && total <= area) || k <= K_MIN) return { ...m, k, legivel: k >= K_LEGIVEL };
   }
 }
 
-// ── Canvas ──────────────────────────────────────────────────────────────
+// ── Texto ───────────────────────────────────────────────────────────────
 const fonte = (ctx, peso, px) => { ctx.font = `${peso} ${px}px "Montserrat", system-ui, sans-serif`; };
 const espaco = (ctx, px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
+const palavras = t => String(t).split(/\s+/).filter(Boolean);
 
-/** Parte uma palavra larga demais em pedaços com hífen. */
-function partir(ctx, palavra, max) {
-  const pedacos = [];
-  let resto = palavra;
-  while (ctx.measureText(resto).width > max && resto.length > 2) {
-    let n = resto.length - 1;
-    while (n > 1 && ctx.measureText(resto.slice(0, n) + '-').width > max) n--;
-    pedacos.push(resto.slice(0, n) + '-');
-    resto = resto.slice(n);
-  }
-  pedacos.push(resto);
-  return pedacos;
-}
-
+/** Quebra por espaços; nunca hifeniza nem parte uma palavra. */
 export function quebrar(ctx, texto, max) {
   const linhas = [];
   let atual = '';
-  const palavras = String(texto).split(/\s+/).flatMap(p => partir(ctx, p, max));
-  for (const p of palavras) {
+  for (const p of palavras(texto)) {
     const t = atual ? atual + ' ' + p : p;
     if (!atual || ctx.measureText(t).width <= max) atual = t;
     else { linhas.push(atual); atual = p; }
   }
   if (atual) linhas.push(atual);
   return linhas;
+}
+
+/** Alguma palavra sozinha é mais larga que a coluna? (aí a escala precisa diminuir) */
+export function palavraLarga(ctx, texto, max) {
+  return palavras(texto).some(p => ctx.measureText(p).width > max);
 }
 
 function ret(ctx, x, y, w, h, r) {
@@ -76,130 +82,139 @@ function ret(ctx, x, y, w, h, r) {
   }
 }
 
-/** Título, rótulo e explicação: num dia só com rótulo (FERIADO…), o rótulo é o título. */
-const titulo = it => it.programacao || it.descricao || '';
-const rotulo = it => (it.programacao && it.descricao) || '';
-const explicacao = it => it.observacao || '';
+// ── Medidas ─────────────────────────────────────────────────────────────
+/** Título, rótulo e explicação: num dia só com rótulo (Feriado…), o rótulo é o título. */
+// Na imagem, todo o texto vai em caixa alta.
+const alta = t => (t ? String(t).toLocaleUpperCase('pt-BR') : '');
+const titulo = it => alta(it.programacao || it.descricao);
+const rotulo = it => alta(it.programacao && it.descricao);
+const explicacao = it => alta(it.observacao);
 
-function medirDia(ctx, d, k, colW) {
-  const dateW = 92 * k, pad = 16 * k, cx = dateW + 20 * k, timeW = 112 * k, tw = colW - cx - 18 * k - timeW;
-  let h = 0;
-  const itens = d.itens.map((it, i) => {
-    if (i) h += 24 * k;
-    fonte(ctx, 600, 26 * k); const tl = quebrar(ctx, titulo(it), tw);
-    const y = h;
-    let eh = tl.length * 32 * k;
-    let rl = [], el = [];
-    if (rotulo(it)) {
-      fonte(ctx, 600, 21 * k); rl = quebrar(ctx, rotulo(it), tw);
-      eh += 6 * k + rl.length * 26 * k;
-    }
-    if (explicacao(it)) {
-      fonte(ctx, 500, 19 * k); el = quebrar(ctx, explicacao(it), tw);
-      eh += 4 * k + el.length * 24 * k;
-    }
-    fonte(ctx, 600, 22 * k); const hl = it.horario ? quebrar(ctx, it.horario, timeW - 10 * k) : [];
-    eh = Math.max(eh, hl.length * 28 * k);
-    h += eh;
-    return { it, tl, rl, el, hl, y };
-  });
-  const alt = Math.max(h + 2 * pad, 88 * k);
-  return { d, itens, conteudo: h, h: alt, off: (alt - h) / 2, dateW, cx, timeW, k };
+const tipos = k => ({
+  titulo: [600, 32 * k, 37 * k], hora: [600, 30 * k, 36 * k],
+  rotulo: [600, 24 * k, 28 * k], explicacao: [400, 22 * k, 26 * k],
+});
+
+/** Mede um bloco de texto: { linhas, h, estoura }. */
+function bloco(ctx, [peso, px, lh], texto, max) {
+  if (!texto) return { linhas: [], h: 0, estoura: false, px, lh, peso };
+  fonte(ctx, peso, px);
+  const linhas = quebrar(ctx, texto, max);
+  return { linhas, h: linhas.length * lh, estoura: palavraLarga(ctx, texto, max), px, lh, peso };
 }
 
-function medirFixos(ctx, fixos, k, w, temOutros) {
-  const IN = 28 * k, labelW = 170 * k, timeW = 130 * k;
-  let h = IN + 22 * k + 22 * k;
+function medirDia(ctx, d, k) {
+  const T = tipos(k), pad = 14 * k, entre = 14 * k;
+  let h = 0, estoura = false;
+  const itens = d.itens.map((it, i) => {
+    if (i) h += entre;
+    const y = h;
+    const tl = bloco(ctx, T.titulo, titulo(it), TIT_W);
+    const rl = bloco(ctx, T.rotulo, rotulo(it), TIT_W);
+    const el = bloco(ctx, T.explicacao, explicacao(it), TIT_W);
+    const hl = bloco(ctx, T.hora, it.horario, HORA_W - 24);
+    const texto = tl.h + (rl.h ? 4 * k + rl.h : 0) + (el.h ? 2 * k + el.h : 0);
+    h += Math.max(texto, hl.h);
+    estoura ||= tl.estoura || rl.estoura || el.estoura || hl.estoura;
+    return { tl, rl, el, hl, y };
+  });
+  const natural = Math.max(h + 2 * pad, 84 * k, 54);
+  const peso = d.itens.some(it => explicacao(it)) ? PESO_OBS : 1;
+  return { d, itens, conteudo: h, natural, peso, estoura, k };
+}
+
+function medirFixos(ctx, fixos, k, temOutros) {
+  const IN = 26 * k, NOME_W = HORA_X - 28 + 64 - 20;
+  const T = tipos(k);
+  let h = IN + 18 * k + 24 * k, estoura = false;
   const grupos = fixos.map((g, gi) => {
-    if (gi) h += 30 * k;
+    if (gi) h += 26 * k;
     const gy = h;
     const itens = g.itens.map((it, ii) => {
       if (ii) h += 12 * k;
-      fonte(ctx, 600, 26 * k);
-      const tl = quebrar(ctx, it.programacao, w - 2 * IN - labelW - timeW);
+      const tl = bloco(ctx, T.titulo, alta(it.programacao), TIT_W);
+      estoura ||= tl.estoura;
       const y = h;
-      h += tl.length * 32 * k + (it.exceto.length ? 26 * k : 0);
+      h += tl.h + (it.exceto.length ? 28 * k : 0);
       return { it, tl, y };
     });
     return { g, gy, itens };
   });
-  h += IN - 4 * k;
-  const total = h + (temOutros ? 22 * k + 26 * k + 14 * k : 0);
-  return { grupos, h, total, IN, labelW, timeW, k };
+  h += IN - 6 * k;
+  const total = h + (temOutros ? 20 * k + 24 * k + 14 * k : 0);
+  return { grupos, h, total, IN, NOME_W, estoura, k };
 }
 
-function desenharFixos(ctx, m, x, y, w) {
+// ── Desenho ─────────────────────────────────────────────────────────────
+function sombra(ctx) { ctx.shadowColor = 'rgba(20,16,11,.07)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5; }
+
+function linhas(ctx, b, x, y, cor) {
+  if (!b.linhas.length) return;
+  fonte(ctx, b.peso, b.px); ctx.fillStyle = cor;
+  b.linhas.forEach((l, j) => ctx.fillText(l, x, y + j * b.lh));
+}
+
+function desenharFixos(ctx, m, x, y) {
   const k = m.k;
-  ctx.save(); ctx.shadowColor = 'rgba(20,17,14,.08)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
-  ret(ctx, x, y, w, m.h, 20 * k); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
-  ctx.save(); ret(ctx, x, y, w, m.h, 20 * k); ctx.clip(); ctx.fillStyle = COR.ouro; ctx.fillRect(x, y, w, 6 * k); ctx.restore();
+  ctx.save(); sombra(ctx); ret(ctx, x, y, CW, m.h, 16); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+  ctx.save(); ret(ctx, x, y, CW, m.h, 16); ctx.clip(); ctx.fillStyle = COR.ouro; ctx.fillRect(x, y, CW, 6); ctx.restore();
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  fonte(ctx, 700, 16 * k); espaco(ctx, 4 * k); ctx.fillStyle = COR.ouroTinta;
+  fonte(ctx, 700, 17 * k); espaco(ctx, 4 * k); ctx.fillStyle = COR.ouroTinta;
   ctx.fillText('TODA SEMANA', x + m.IN, y + m.IN); espaco(ctx, 0);
-  const xl = x + m.IN, xh = xl + m.labelW, xt = xh + m.timeW;
   m.grupos.forEach((g, gi) => {
-    if (gi) { ctx.fillStyle = COR.linha; ctx.fillRect(xl, y + g.gy - 15 * k, w - 2 * m.IN, 1); }
-    fonte(ctx, 700, 26 * k); ctx.fillStyle = COR.escuro; ctx.fillText(g.g.nome, xl, y + g.gy);
+    if (gi) { ctx.fillStyle = COR.linha; ctx.fillRect(x + m.IN, y + g.gy - 13 * k, CW - 2 * m.IN, 1); }
+    fonte(ctx, 700, 28 * k); ctx.fillStyle = COR.tinta; ctx.fillText(alta(g.g.nome), x + m.IN, y + g.gy + 2 * k);
     for (const r of g.itens) {
-      fonte(ctx, 600, 22 * k); ctx.fillStyle = COR.ouroTinta; ctx.fillText(r.it.horario, xh, y + r.y + 4 * k);
-      fonte(ctx, 600, 26 * k); ctx.fillStyle = COR.tinta; r.tl.forEach((l, j) => ctx.fillText(l, xt, y + r.y + j * 32 * k));
+      fonte(ctx, 600, 30 * k); ctx.fillStyle = COR.ouroTinta; ctx.fillText(r.it.horario, x + HORA_X + 64 - 20, y + r.y + 2 * k);
+      linhas(ctx, r.tl, x + TIT_X, y + r.y, COR.tinta);
       if (r.it.exceto.length) {
-        fonte(ctx, 500, 17 * k); ctx.fillStyle = COR.mudo;
-        ctx.fillText('exceto ' + r.it.exceto.join(', '), xt, y + r.y + r.tl.length * 32 * k + 3 * k);
+        fonte(ctx, 400, 20 * k); ctx.fillStyle = COR.explicacao;
+        ctx.fillText(alta('exceto ' + r.it.exceto.join(', ')), x + TIT_X, y + r.y + r.tl.h + 4 * k);
       }
     }
   });
 }
 
-function cartao(ctx, m, x, y, w) {
-  const { d, k, h } = m;
-  const nota = d.soDescricao;
-  ctx.save(); ctx.shadowColor = 'rgba(20,17,14,.08)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
-  ret(ctx, x, y, w, h, 20 * k); ctx.fillStyle = nota ? COR.ouroSuave : '#fff'; ctx.fill(); ctx.restore();
-  ctx.save(); ret(ctx, x, y, w, h, 20 * k); ctx.clip();
-  let corNum = COR.escuro, corDow = COR.mudo;
-  if (nota) {
-    const g = ctx.createLinearGradient(x, y, x + m.dateW, y + h); g.addColorStop(0, COR.ouroClaro); g.addColorStop(1, COR.ouro);
-    ctx.fillStyle = g; corDow = COR.escuro;
-  } else if (d.fimDeSemana) {
-    const g = ctx.createLinearGradient(x, y, x + m.dateW, y + h); g.addColorStop(0, COR.escuro); g.addColorStop(1, COR.escuro2);
-    ctx.fillStyle = g; corNum = '#fff'; corDow = COR.ouro;
-  } else ctx.fillStyle = '#F3EFE6';
-  ctx.fillRect(x, y, m.dateW, h); ctx.restore();
+function cartao(ctx, m, x, y, h) {
+  const { d, k } = m;
+  const feriado = d.soDescricao, domingo = d.dow === 0;
+  const R = 16;
+  if (feriado) {
+    ctx.save(); ret(ctx, x + 1, y + 1, CW - 2, h - 2, R);
+    ctx.setLineDash([10, 7]); ctx.lineWidth = 2; ctx.strokeStyle = COR.tracejado; ctx.stroke(); ctx.restore();
+  } else {
+    ctx.save(); sombra(ctx); ret(ctx, x, y, CW, h, R); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+    ctx.save(); ret(ctx, x, y, CW, h, R); ctx.clip();
+    ctx.fillStyle = domingo ? COR.escuro : COR.bege; ctx.fillRect(x, y, DATA_W, h); ctx.restore();
+  }
 
+  // Data
+  const corNum = feriado ? COR.ouroTinta : domingo ? '#fff' : COR.tinta;
+  const corDow = feriado ? COR.ouroTinta : domingo ? COR.ouro : COR.explicacao;
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  fonte(ctx, 700, 40 * k); ctx.fillStyle = corNum; ctx.fillText(d.dia, x + m.dateW / 2, y + h / 2 + 8 * k);
-  fonte(ctx, 700, 14 * k); espaco(ctx, 3 * k); ctx.fillStyle = corDow;
-  ctx.fillText(d.dowCurto, x + m.dateW / 2 + 1.5 * k, y + h / 2 + 30 * k); espaco(ctx, 0);
+  // Número do dia com tamanho mínimo: a coluna da data é fixa e tem espaço.
+  const kd = Math.max(k, 0.66);
+  fonte(ctx, 700, 48 * kd); ctx.fillStyle = corNum; ctx.fillText(d.dia, x + DATA_W / 2, y + h / 2 + 10 * kd);
+  fonte(ctx, 700, 16 * kd); espaco(ctx, 3 * kd); ctx.fillStyle = corDow;
+  ctx.fillText(d.dowCurto, x + DATA_W / 2 + 1.5 * kd, y + h / 2 + 30 * kd); espaco(ctx, 0);
 
+  // Programações
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  const x0 = x + m.cx, xt = x0 + m.timeW;
+  const top = y + (h - m.conteudo) / 2;
   m.itens.forEach((r, i) => {
-    const yy = y + m.off + r.y;
-    if (i) { ctx.fillStyle = nota ? 'rgba(138,95,14,.15)' : COR.linha; ctx.fillRect(x0, yy - 12 * k, w - m.cx - 18 * k, 1); }
-    fonte(ctx, 600, 22 * k); ctx.fillStyle = COR.ouroTinta; r.hl.forEach((l, j) => ctx.fillText(l, x0, yy + 4 * k + j * 28 * k));
-    fonte(ctx, 600, 26 * k); ctx.fillStyle = nota ? COR.ouroTinta : COR.tinta;
-    r.tl.forEach((l, j) => ctx.fillText(l, xt, yy + j * 32 * k));
-    // Rótulo neutro em semibold e explicação cinza logo abaixo, sem caixa.
-    let yo = yy + r.tl.length * 32 * k;
-    if (r.rl.length) {
-      yo += 6 * k;
-      fonte(ctx, 600, 21 * k); ctx.fillStyle = COR.rotulo;
-      r.rl.forEach((t, j) => ctx.fillText(t, xt, yo + j * 26 * k));
-      yo += r.rl.length * 26 * k;
-    }
-    if (r.el.length) {
-      yo += 4 * k;
-      fonte(ctx, 500, 19 * k); ctx.fillStyle = COR.mudo;
-      r.el.forEach((t, j) => ctx.fillText(t, xt, yo + j * 24 * k));
-    }
+    const yy = top + r.y;
+    if (i) { ctx.fillStyle = COR.linha; ctx.fillRect(x + HORA_X, yy - 7 * k, CW - HORA_X - 28, 1); }
+    linhas(ctx, r.hl, x + HORA_X, yy + 2 * k, COR.ouroTinta);
+    linhas(ctx, r.tl, x + TIT_X, yy, feriado ? COR.ouroTinta : COR.tinta);
+    let yo = yy + r.tl.h;
+    if (r.rl.h) { yo += 4 * k; linhas(ctx, r.rl, x + TIT_X, yo, COR.rotulo); yo += r.rl.h; }
+    if (r.el.h) { yo += 2 * k; linhas(ctx, r.el, x + TIT_X, yo, COR.explicacao); }
   });
 }
 
 function cabecalho(ctx, ano, mes) {
-  const g = ctx.createLinearGradient(0, 0, W, HEAD); g.addColorStop(0, COR.escuro); g.addColorStop(1, COR.escuro2);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, HEAD);
-  ctx.save(); ctx.fillStyle = '#fff'; ctx.globalAlpha = .06;
+  ctx.fillStyle = COR.escuro; ctx.fillRect(0, 0, W, HEAD);
+  ctx.save(); ctx.fillStyle = '#fff'; ctx.globalAlpha = .05;
   ctx.beginPath(); ctx.arc(W - 40, -30, 250, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(W - 300, HEAD + 80, 160, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   ctx.fillStyle = COR.ouro; ctx.fillRect(0, HEAD - 8, W, 8);
@@ -228,20 +243,20 @@ function rodape(ctx) {
   ctx.fillText(lema, W / 2, ly);
   const lw = ctx.measureText(lema).width;
   const fio = Math.max(24, (nw - lw) / 2 - 16);
-  ctx.fillStyle = 'rgba(230,178,62,.55)';
+  ctx.fillStyle = 'rgba(224,178,50,.55)';
   ctx.fillRect(W / 2 - lw / 2 - 14 - fio, ly, fio, 1.5);
   ctx.fillRect(W / 2 + lw / 2 + 14, ly, fio, 1.5);
   espaco(ctx, 0);
 }
 
 async function carregarFontes() {
-  await Promise.all(['800 36px Montserrat', '700 96px Montserrat', '600 26px Montserrat', '500 20px Montserrat']
+  await Promise.all(['800 36px Montserrat', '700 96px Montserrat', '600 26px Montserrat', '500 20px Montserrat', '400 20px Montserrat']
     .map(f => document.fonts.load(f).catch(() => {})));
 }
 
 /**
  * Gera a imagem do mês. `dias` = agruparPorDia(...) do mês (só dias com itens são usados).
- * Devolve { blob, legivel }.
+ * Devolve { blob, legivel, k }.
  */
 export async function gerarImagem(dias, { ano, mes, compacto }) {
   await carregarFontes();
@@ -255,45 +270,37 @@ export async function gerarImagem(dias, { ano, mes, compacto }) {
     const c = compactar(dias);
     if (c.fixos.length) { fixos = c.fixos; lista = c.outros; }
   }
-  const colW = (W - 2 * P - GAP) / 2;
-  let medidas = null, fix = null;
-  const r = layoutImagem(k => {
-    fix = fixos.length ? medirFixos(ctx, fixos, k, W - 2 * P, lista.length > 0) : null;
-    medidas = lista.map(d => medirDia(ctx, d, k, colW));
-    return { fixH: fix ? fix.total : 0, alturas: medidas.map(m => m.h) };
+  const r = escolherEscala(k => {
+    const fix = fixos.length ? medirFixos(ctx, fixos, k, lista.length > 0) : null;
+    const medidas = lista.map(d => medirDia(ctx, d, k));
+    return {
+      fix, medidas, fixH: fix ? fix.total : 0, gap: Math.max(6, 12 * k),
+      alturas: medidas.map(m => m.natural),
+      estoura: (fix?.estoura ?? false) || medidas.some(m => m.estoura),
+    };
   });
 
-  // Estica os cartões para as duas colunas terminarem na mesma linha.
-  const alvo = AREA - r.fixH;
-  for (const col of r.colunas) {
-    if (!col.length) continue;
-    const ocupado = col.reduce((n, i, j) => n + medidas[i].h + (j ? r.gap : 0), 0);
-    const extra = Math.max(0, alvo - ocupado) / col.length;
-    for (const i of col) { medidas[i].h += extra; medidas[i].off = (medidas[i].h - medidas[i].conteudo) / 2; }
-  }
+  // Os cartões dividem a altura que sobra; com poucos eventos, ficam no teto e a lista é centralizada.
+  const { alturas, sobra } = distribuirAlturas(r.alturas, r.medidas.map(m => m.peso), AREA - r.fixH, r.gap);
 
   ctx.fillStyle = COR.fundo; ctx.fillRect(0, 0, W, H);
   cabecalho(ctx, ano, mes);
-  let y = TOPO;
-  if (fix) {
-    desenharFixos(ctx, fix, P, y, W - 2 * P);
-    y += fix.h;
+  let y = TOPO + sobra / 2;
+  if (r.fix) {
+    desenharFixos(ctx, r.fix, P, y);
+    y += r.fix.h;
     if (lista.length) {
       const k = r.k;
-      y += 22 * k;
+      y += 20 * k;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      fonte(ctx, 700, 16 * k); espaco(ctx, 4 * k); ctx.fillStyle = COR.ouroTinta;
-      ctx.fillText('OUTROS EVENTOS', P + 2, y + 13 * k);
+      fonte(ctx, 700, 17 * k); espaco(ctx, 4 * k); ctx.fillStyle = COR.ouroTinta;
+      ctx.fillText('OUTROS EVENTOS', P + 2, y + 12 * k);
       const tw = ctx.measureText('OUTROS EVENTOS').width; espaco(ctx, 0);
-      ctx.fillStyle = '#E2D3AE'; ctx.fillRect(P + tw + 20, y + 13 * k, W - 2 * P - tw - 22, 2);
-      y += 26 * k + 14 * k;
+      ctx.fillStyle = '#e2d3ae'; ctx.fillRect(P + tw + 20, y + 12 * k, CW - tw - 22, 2);
+      y += 24 * k + 14 * k;
     }
   }
-  r.colunas.forEach((col, ci) => {
-    let yy = y;
-    const x = P + ci * (colW + GAP);
-    col.forEach((i, j) => { if (j) yy += r.gap; cartao(ctx, medidas[i], x, yy, colW); yy += medidas[i].h; });
-  });
+  r.medidas.forEach((m, i) => { if (i) y += r.gap; cartao(ctx, m, P, y, alturas[i]); y += alturas[i]; });
   rodape(ctx);
 
   // Reduz para o tamanho final exato.
