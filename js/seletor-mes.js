@@ -47,3 +47,14 @@ export function desenharSeletor(select, mesesComDados, ano, mes) {
     .map(o => `<option value="${o.chave}"${o.chave === aberto ? ' selected' : ''}>${o.nome}${o.vazio ? ' · vazio' : ''}</option>`)
     .join('');
 }
+
+/** Opções do menu agrupadas por ano, com o nome curto do mês (Jan, Fev…). */
+export function gruposPorAno(opcoes) {
+  const grupos = [];
+  for (const o of opcoes) {
+    const [a, m] = o.chave.split('-').map(Number);
+    if (grupos.at(-1)?.ano !== a) grupos.push({ ano: a, meses: [] });
+    grupos.at(-1).meses.push({ ...o, curto: MESES[m - 1].slice(0, 3) });
+  }
+  return grupos;
+}

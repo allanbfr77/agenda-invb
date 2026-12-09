@@ -1,7 +1,8 @@
 // Página pública: agenda do mês, navegação, modo compacto e ações.
 import { MESES, isoData } from './formato.js';
 import { agruparPorDia, agruparPorSemana, compactar } from './agenda.js';
-import { desenharSeletor, mesInicial, INICIO_AGENDA } from './seletor-mes.js';
+import { mesInicial, INICIO_AGENDA } from './seletor-mes.js';
+import { criarMenuMeses } from './menu-meses.js';
 import { carregarMes, mesEmCache, mesesComDados } from './dados.js';
 import { textoWhatsApp, arquivoIcs, compartilharOuBaixar } from './compartilhar.js';
 
@@ -86,8 +87,9 @@ function desenhar() {
   $('conteudo').innerHTML = htmlSemanas(dias);
 }
 
+const menuMeses = criarMenuMeses($('btn-meses'), $('menu-meses'), (a, m) => irPara(a, m));
 function desenharMeses() {
-  desenharSeletor($('meses'), estado.meses, estado.ano, estado.mes);
+  menuMeses.desenhar(estado.meses, estado.ano, estado.mes);
 }
 
 function mostrarAviso(texto) {
@@ -178,10 +180,6 @@ async function baixarIcs() {
 // ── Início ──────────────────────────────────────────────────────────────
 $('anterior').addEventListener('click', () => andar(-1));
 $('proximo').addEventListener('click', () => andar(1));
-$('meses').addEventListener('change', e => {
-  const [a, m] = e.target.value.split('-').map(Number);
-  irPara(a, m);
-});
 $('compacto').addEventListener('change', e => {
   estado.compacto = e.target.checked;
   localStorage.setItem('agenda:compacto', estado.compacto ? '1' : '0');
@@ -195,7 +193,7 @@ window.addEventListener('hashchange', () => {
   if (m && (Number(m[1]) !== estado.ano || Number(m[2]) !== estado.mes)) irPara(Number(m[1]), Number(m[2]));
 });
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input, textarea')) return;
+  if (e.target.closest('input, textarea') || menuMeses.aberto()) return;
   if (e.key === 'ArrowLeft') andar(-1);
   if (e.key === 'ArrowRight') andar(1);
 });

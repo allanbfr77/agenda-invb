@@ -50,3 +50,13 @@ test('antes do início, abre e lista a partir de jan/2027', () => {
 test('depois do início, abre no mês vigente', () => {
   assert.equal(mesInicial(new Date(2027, 4, 20)), '2027-05');
 });
+
+import { gruposPorAno } from '../js/seletor-mes.js';
+
+test('menu: meses abreviados, separados por ano', () => {
+  const g = gruposPorAno(opcoesDeMes('2027-11', ['2027-11', '2028-01'], '2027-11'));
+  assert.deepEqual(g.map(x => x.ano), [2027, 2028]);
+  assert.deepEqual(g[0].meses.map(m => m.curto), ['Nov', 'Dez']);
+  assert.deepEqual(g[1].meses.slice(0, 3).map(m => [m.chave, m.curto, m.nome, m.vazio]),
+    [['2028-01', 'Jan', 'Janeiro 2028', false], ['2028-02', 'Fev', 'Fevereiro 2028', true], ['2028-03', 'Mar', 'Março 2028', true]]);
+});

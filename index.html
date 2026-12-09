@@ -28,12 +28,12 @@
     <div>
       <span class="kicker">Agenda</span>
       <h1 class="titulo-mes">
-        <label class="titulo-seletor">
+        <button type="button" class="titulo-seletor" id="btn-meses" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu-meses">
           <span id="titulo" aria-live="polite">—</span>
           <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-          <select id="meses" aria-label="Escolher mês"></select>
-        </label>
+        </button>
       </h1>
+      <div class="menu-meses" id="menu-meses" role="listbox" aria-label="Escolher mês" hidden></div>
     </div>
     <div class="setas">
       <button class="seta" id="anterior" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
