@@ -1,6 +1,7 @@
 // Área de admin: login, editor do mês e importação.
 import { MESES, isoData } from './formato.js';
-import { agruparPorDia, mesPadrao } from './agenda.js';
+import { agruparPorDia } from './agenda.js';
+import { desenharSeletor, mesVigente } from './seletor-mes.js';
 import {
   carregarMes, mesesComDados, salvarEvento, apagarEvento, reordenar,
   entrar, sair, sessaoAtual, ehAdmin,
@@ -55,7 +56,7 @@ async function verificarConta(usuario) {
   estado.meses = await mesesComDados();
   const m = location.hash.match(/^#(\d{4})-(\d{2})$/);
   if (m) irPara(Number(m[1]), Number(m[2]));
-  else { const [a, mm] = mesPadrao(estado.meses, new Date()).split('-').map(Number); irPara(a, mm); }
+  else { const [a, mm] = mesVigente().split('-').map(Number); irPara(a, mm); }
 }
 
 $('form-login').addEventListener('submit', async e => {
@@ -121,13 +122,7 @@ function desenhar() {
 }
 
 function desenharMeses() {
-  const { ano, mes } = estado;
-  $('meses').innerHTML = MESES.map((nome, i) => {
-    const vazio = !estado.meses.includes(`${ano}-${doisDig(i + 1)}`);
-    return `<button class="mes-chip${vazio ? ' vazio' : ''}" data-mes="${i + 1}" aria-current="${i + 1 === mes}">${nome.slice(0, 3)}</button>`;
-  }).join('');
-  const atual = $('meses').querySelector('[aria-current="true"]');
-  if (atual) $('meses').scrollTo({ left: atual.offsetLeft - ($('meses').clientWidth - atual.offsetWidth) / 2 });
+  desenharSeletor($('meses'), estado.meses, estado.ano, estado.mes);
 }
 
 async function irPara(ano, mes) {
@@ -258,9 +253,9 @@ window.addEventListener('hashchange', () => {
 });
 $('anterior').addEventListener('click', () => andar(-1));
 $('proximo').addEventListener('click', () => andar(1));
-$('meses').addEventListener('click', e => {
-  const b = e.target.closest('[data-mes]');
-  if (b) irPara(estado.ano, Number(b.dataset.mes));
+$('meses').addEventListener('change', e => {
+  const [a, m] = e.target.value.split('-').map(Number);
+  irPara(a, m);
 });
 
 // ── Importação ──────────────────────────────────────────────────────────

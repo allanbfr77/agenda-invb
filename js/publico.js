@@ -1,6 +1,7 @@
 // Página pública: agenda do mês, navegação, modo compacto e ações.
 import { MESES, isoData } from './formato.js';
-import { agruparPorDia, compactar, mesPadrao } from './agenda.js';
+import { agruparPorDia, compactar } from './agenda.js';
+import { desenharSeletor, mesVigente } from './seletor-mes.js';
 import { carregarMes, mesEmCache, mesesComDados } from './dados.js';
 import { textoWhatsApp, arquivoIcs, compartilharOuBaixar } from './compartilhar.js';
 
@@ -80,14 +81,7 @@ function desenhar() {
 }
 
 function desenharMeses() {
-  const { ano, mes } = estado;
-  $('meses').innerHTML = MESES.map((nome, i) => {
-    const chave = `${ano}-${String(i + 1).padStart(2, '0')}`;
-    const vazio = !estado.meses.includes(chave);
-    return `<button class="mes-chip${vazio ? ' vazio' : ''}" data-mes="${i + 1}" aria-current="${i + 1 === mes}">${nome.slice(0, 3)}</button>`;
-  }).join('');
-  const atual = $('meses').querySelector('[aria-current="true"]');
-  if (atual) $('meses').scrollTo({ left: atual.offsetLeft - ($('meses').clientWidth - atual.offsetWidth) / 2, behavior: 'smooth' });
+  desenharSeletor($('meses'), estado.meses, estado.ano, estado.mes);
 }
 
 function mostrarAviso(texto) {
@@ -175,9 +169,9 @@ async function baixarIcs() {
 // ── Início ──────────────────────────────────────────────────────────────
 $('anterior').addEventListener('click', () => andar(-1));
 $('proximo').addEventListener('click', () => andar(1));
-$('meses').addEventListener('click', e => {
-  const b = e.target.closest('[data-mes]');
-  if (b) irPara(estado.ano, Number(b.dataset.mes));
+$('meses').addEventListener('change', e => {
+  const [a, m] = e.target.value.split('-').map(Number);
+  irPara(a, m);
 });
 $('compacto').addEventListener('change', e => {
   estado.compacto = e.target.checked;
@@ -206,11 +200,10 @@ document.addEventListener('keydown', e => {
     desenharMeses();
     return;
   }
+  // Abre sempre no mês vigente.
   estado.meses = JSON.parse(localStorage.getItem('agenda:meses') || '[]');
-  const [a, m] = mesPadrao(estado.meses, new Date()).split('-').map(Number);
+  const [a, m] = mesVigente().split('-').map(Number);
   irPara(a, m);
   estado.meses = await mesesComDados();
-  const [a2, m2] = mesPadrao(estado.meses, new Date()).split('-').map(Number);
-  if (a2 !== estado.ano || m2 !== estado.mes) irPara(a2, m2);
-  else desenharMeses();
+  desenharMeses();
 })();

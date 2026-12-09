@@ -36,14 +36,23 @@
     <p class="resumo" id="resumo"></p>
   </section>
 
-  <nav class="meses" id="meses" aria-label="Meses"></nav>
-
-  <div class="opcoes">
+  <div class="controles">
+    <label class="seletor-mes">
+      <span class="sr-only">Escolher mês</span>
+      <select id="meses"></select>
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </label>
     <label class="switch">
       <input type="checkbox" id="compacto" />
       <span class="track" aria-hidden="true"></span>
       Modo compacto
     </label>
+  </div>
+
+  <div class="botoes" role="group" aria-label="Compartilhar o mês">
+    <button class="btn-acao btn-acao--ouro" id="btn-imagem" disabled><i class="fa-solid fa-image"></i><span>Imagem</span></button>
+    <button class="btn-acao" id="btn-texto" disabled aria-label="Copiar como texto"><i class="fa-regular fa-copy"></i><span>Texto</span></button>
+    <button class="btn-acao" id="btn-ics" disabled aria-label="Adicionar à agenda do celular"><i class="fa-regular fa-calendar-plus"></i><span>Agenda</span></button>
   </div>
 
   <p class="aviso" id="aviso" hidden></p>
@@ -54,14 +63,6 @@
   <p>© <span id="ano-rodape">2027</span> Igreja de Nova Vida em Botafogo</p>
   <p><a href="https://invbotafogo.com.br">invbotafogo.com.br</a></p>
 </footer>
-
-<div class="acoes">
-  <div class="acoes__inner">
-    <button class="btn btn-ouro" id="btn-imagem" disabled><i class="fa-solid fa-image"></i> Gerar imagem</button>
-    <button class="btn btn-vidro" id="btn-texto" disabled aria-label="Copiar como texto"><i class="fa-regular fa-copy"></i><span class="rotulo">Texto</span></button>
-    <button class="btn btn-vidro" id="btn-ics" disabled aria-label="Adicionar à agenda do celular"><i class="fa-regular fa-calendar-plus"></i><span class="rotulo">Agenda</span></button>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status"></div>
 
