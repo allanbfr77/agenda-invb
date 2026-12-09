@@ -7,7 +7,7 @@ export const modoMock = new URLSearchParams(location.search).has('mock');
 export const cliente = modoMock ? null : createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const TABELA = 'agenda_eventos';
-const CAMPOS = 'id,data,ordem,programacao,horario,descricao';
+const CAMPOS = 'id,data,ordem,programacao,horario,descricao,observacao';
 const doisDig = n => String(n).padStart(2, '0');
 const chaveCache = (ano, mes) => `agenda:${ano}-${doisDig(mes)}`;
 
@@ -73,6 +73,7 @@ const limpar = ev => ({
   programacao: ev.programacao?.trim() || null,
   horario: ev.horario?.trim() || null,
   descricao: ev.descricao?.trim() || null,
+  observacao: ev.observacao?.trim() || null,
 });
 
 /** Cria (sem id) ou atualiza (com id) um evento. Devolve o evento gravado. */

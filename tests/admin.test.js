@@ -5,11 +5,11 @@ import { prepararEvento, mover, sugestoes, anoDaImportacao } from '../js/admin-l
 test('prepararEvento: maiúsculas, horário normalizado, vazios viram null', () => {
   assert.deepEqual(
     prepararEvento({ data: '2027-03-07', programacao: ' culto  de oração ', horario: '19:30', descricao: '' }),
-    { data: '2027-03-07', programacao: 'CULTO DE ORAÇÃO', horario: '19h30', descricao: null });
+    { data: '2027-03-07', programacao: 'CULTO DE ORAÇÃO', horario: '19h30', descricao: null, observacao: null });
 });
 
 test('prepararEvento: só descrição é válido (FERIADO)', () => {
-  assert.equal(prepararEvento({ data: '2027-04-21', programacao: '', horario: '', descricao: 'feriado' }).descricao, 'FERIADO');
+  assert.equal(prepararEvento({ data: '2027-04-21', programacao: '', horario: '', descricao: 'FERIADO' }).descricao, 'Feriado');
 });
 
 test('prepararEvento: exige data e programação ou descrição', () => {
@@ -42,7 +42,13 @@ test('anoDaImportacao: um ano só; vários anos ou nada é erro', () => {
   assert.throws(() => anoDaImportacao([]), /Nenhuma programação/);
 });
 
-test('prepararEvento: aviso longo fica como digitado, sem caixa alta', () => {
-  assert.equal(prepararEvento({ data: '2027-01-21', programacao: 'culto', horario: '19:30', descricao: 'Horário especial: não haverá oração pela manhã' }).descricao,
-    'Horário especial: não haverá oração pela manhã');
+test('prepararEvento: rótulo e explicação separados, como digitados', () => {
+  const ev = prepararEvento({ data: '2027-01-21', programacao: 'culto', horario: '19:30',
+    descricao: 'Horário excepcional', observacao: ' Não haverá culto de oração pela manhã ' });
+  assert.equal(ev.descricao, 'Horário excepcional');
+  assert.equal(ev.observacao, 'Não haverá culto de oração pela manhã');
+});
+
+test('prepararEvento: explicação sem rótulo não é aceita', () => {
+  assert.throws(() => prepararEvento({ data: '2027-01-21', programacao: 'CULTO', descricao: '', observacao: 'algo' }), /rótulo/);
 });

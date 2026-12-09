@@ -1,5 +1,5 @@
 // Imagem do mês para o WhatsApp: 1080 × 1920, uma só, só datas com algo cadastrado.
-import { MESES, formatarDescricao } from './formato.js';
+import { MESES } from './formato.js';
 import { compactar } from './agenda.js';
 
 const W = 1080, H = 1920, HEAD = 210, FOOT = 122, P = 34, GAP = 20, ESCALA = 2;
@@ -76,10 +76,10 @@ function ret(ctx, x, y, w, h, r) {
   }
 }
 
-/** Título e pílula de um item: dia só com descrição mostra a descrição como título. */
-const desc = it => formatarDescricao(it.descricao)?.texto ?? '';
-const titulo = it => it.programacao || desc(it);
-const pilula = it => (it.programacao && desc(it)) || '';
+/** Título, rótulo e explicação: num dia só com rótulo (FERIADO…), o rótulo é o título. */
+const titulo = it => it.programacao || it.descricao || '';
+const rotulo = it => (it.programacao && it.descricao) || '';
+const explicacao = it => it.observacao || '';
 
 function medirDia(ctx, d, k, colW) {
   const dateW = 92 * k, pad = 16 * k, cx = dateW + 20 * k, timeW = 112 * k, tw = colW - cx - 18 * k - timeW;
@@ -89,16 +89,19 @@ function medirDia(ctx, d, k, colW) {
     fonte(ctx, 600, 26 * k); const tl = quebrar(ctx, titulo(it), tw);
     const y = h;
     let eh = tl.length * 32 * k;
-    let tg = [];
-    if (pilula(it)) {
-      fonte(ctx, 700, 16 * k); espaco(ctx, 0.8 * k);
-      tg = quebrar(ctx, pilula(it), tw - 22 * k); espaco(ctx, 0);
-      eh += 8 * k + tg.length * 22 * k + 12 * k;
+    let rl = [], el = [];
+    if (rotulo(it)) {
+      fonte(ctx, 700, 21 * k); rl = quebrar(ctx, rotulo(it), tw);
+      eh += 6 * k + rl.length * 26 * k;
+    }
+    if (explicacao(it)) {
+      fonte(ctx, 500, 19 * k); el = quebrar(ctx, explicacao(it), tw);
+      eh += 4 * k + el.length * 24 * k;
     }
     fonte(ctx, 600, 22 * k); const hl = it.horario ? quebrar(ctx, it.horario, timeW - 10 * k) : [];
     eh = Math.max(eh, hl.length * 28 * k);
     h += eh;
-    return { it, tl, tg, hl, y };
+    return { it, tl, rl, el, hl, y };
   });
   const alt = Math.max(h + 2 * pad, 88 * k);
   return { d, itens, conteudo: h, h: alt, off: (alt - h) / 2, dateW, cx, timeW, k };
@@ -177,13 +180,18 @@ function cartao(ctx, m, x, y, w) {
     fonte(ctx, 600, 22 * k); ctx.fillStyle = COR.ouroTinta; r.hl.forEach((l, j) => ctx.fillText(l, x0, yy + 4 * k + j * 28 * k));
     fonte(ctx, 600, 26 * k); ctx.fillStyle = nota ? COR.ouroTinta : COR.tinta;
     r.tl.forEach((l, j) => ctx.fillText(l, xt, yy + j * 32 * k));
-    if (r.tg.length) {
-      fonte(ctx, 700, 16 * k); espaco(ctx, 0.8 * k);
-      const by = yy + r.tl.length * 32 * k + 8 * k;
-      const bw = Math.max(...r.tg.map(t => ctx.measureText(t).width)) + 24 * k, bh = r.tg.length * 22 * k + 12 * k;
-      ret(ctx, xt, by, bw, bh, 9 * k); ctx.fillStyle = nota ? '#fff' : COR.ouroSuave; ctx.fill();
-      ctx.fillStyle = COR.ouroTinta; r.tg.forEach((t, j) => ctx.fillText(t, xt + 12 * k, by + 7 * k + j * 22 * k));
-      espaco(ctx, 0);
+    // Rótulo dourado em negrito e explicação cinza logo abaixo, sem caixa.
+    let yo = yy + r.tl.length * 32 * k;
+    if (r.rl.length) {
+      yo += 6 * k;
+      fonte(ctx, 700, 21 * k); ctx.fillStyle = COR.ouroTinta;
+      r.rl.forEach((t, j) => ctx.fillText(t, xt, yo + j * 26 * k));
+      yo += r.rl.length * 26 * k;
+    }
+    if (r.el.length) {
+      yo += 4 * k;
+      fonte(ctx, 500, 19 * k); ctx.fillStyle = COR.mudo;
+      r.el.forEach((t, j) => ctx.fillText(t, xt, yo + j * 24 * k));
     }
   });
 }

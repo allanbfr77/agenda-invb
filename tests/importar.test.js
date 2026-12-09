@@ -21,12 +21,13 @@ test('lê linhas, herda a data e numera a ordem', () => {
   const { eventos } = interpretarPlanilha([fevereiro]);
   const dia7 = eventos.filter(e => e.data === '2027-02-07');
   assert.deepEqual(dia7.map(e => [e.ordem, e.programacao, e.horario]), [[0, 'CULTO', '10h'], [1, 'NOVOS CONVERTIDOS', '18h']]);
-  assert.equal(dia7[0].descricao, 'CEIA DO SENHOR / NÃO HAVERÁ EBD');
+  assert.equal(dia7[0].descricao, 'Ceia do Senhor');
+  assert.equal(dia7[0].observacao, 'Não haverá EBD');
 });
 
 test('dia só com descrição entra e linha vazia sai', () => {
   const { eventos } = interpretarPlanilha([fevereiro]);
-  assert.deepEqual(eventos.find(e => e.data === '2027-02-06'), { data: '2027-02-06', ordem: 0, programacao: null, horario: null, descricao: 'CARNAVAL' });
+  assert.deepEqual(eventos.find(e => e.data === '2027-02-06'), { data: '2027-02-06', ordem: 0, programacao: null, horario: null, descricao: 'Carnaval', observacao: null });
   assert.ok(!eventos.some(e => e.data === '2027-02-08'));
   assert.equal(eventos.length, 3);
 });
@@ -61,5 +62,14 @@ test('arquivo real de 2027', () => {
   assert.deepEqual(avisos, []);
   const d7 = eventos.filter(e => e.data === '2027-03-07');
   assert.deepEqual(d7.map(e => [e.programacao, e.horario]), [['ESCOLA BÍBLICA DOMINICAL', '8h30'], ['CULTO', '10h e 19h'], ['NOVOS CONVERTIDOS', '18h']]);
-  assert.deepEqual(eventos.filter(e => e.data === '2027-02-06').map(e => [e.programacao, e.descricao]), [[null, 'CARNAVAL']]);
+  assert.deepEqual(eventos.filter(e => e.data === '2027-02-06').map(e => [e.programacao, e.descricao]), [[null, 'Carnaval']]);
+});
+
+test('coluna OBSERVAÇÃO opcional vira a explicação', () => {
+  const { eventos } = interpretarPlanilha([{ nome: 'Janeiro', linhas: [
+    ['DIA', 'DATA', 'PROGRAMAÇÃO', 'HORÁRIO', 'DESCRIÇÃO', 'OBSERVAÇÃO'],
+    ['Quinta', 46408, 'CULTO', '19:30', 'HORÁRIO EXCEPCIONAL', 'NÃO HAVERÁ CULTO DE ORAÇÃO PELA MANHÃ'],
+  ] }]);
+  assert.equal(eventos[0].descricao, 'Horário Excepcional');
+  assert.equal(eventos[0].observacao, 'Não haverá culto de oração pela manhã');
 });

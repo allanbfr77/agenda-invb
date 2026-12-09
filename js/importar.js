@@ -2,6 +2,7 @@
 // Entrada: abas como o SheetJS entrega com { header: 1, raw: true }: datas como número
 // serial do Excel (ou Date), horas como fração do dia (ou texto).
 import { MESES, maiusculas, normalizarHorario, isoData } from './formato.js';
+import { normalizarObservacao } from './observacoes.js';
 
 const semAcento = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim();
 const MESES_SA = MESES.map(semAcento);
@@ -22,7 +23,7 @@ function acharCabecalho(linhas) {
     const cel = (linhas[i] || []).map(semAcento);
     const col = nome => cel.findIndex(c => c.startsWith(nome));
     const idx = { data: col('DATA'), programacao: col('PROGRAMA'), horario: col('HOR'), descricao: col('DESCRI') };
-    if (Object.values(idx).every(n => n >= 0)) return { linha: i, idx };
+    if (Object.values(idx).every(n => n >= 0)) return { linha: i, idx: { ...idx, observacao: col('OBS') } };
   }
   return null;
 }
@@ -46,10 +47,11 @@ export function interpretarPlanilha(abas) {
       const nova = paraIso(linha[idx.data]);
       if (nova && nova !== data) { data = nova; ordem = 0; }
       const programacao = texto(linha[idx.programacao]);
-      const descricao = texto(linha[idx.descricao]);
+      const { rotulo: descricao, explicacao: observacao } = normalizarObservacao(
+        texto(linha[idx.descricao]), idx.observacao >= 0 ? texto(linha[idx.observacao]) : null);
       if (!data || (!programacao && !descricao)) continue;
       if (mesAba && Number(data.slice(5, 7)) !== mesAba) foraDoMes++;
-      eventos.push({ data, ordem: ordem++, programacao, horario: normalizarHorario(linha[idx.horario]), descricao });
+      eventos.push({ data, ordem: ordem++, programacao, horario: normalizarHorario(linha[idx.horario]), descricao, observacao });
     }
     if (foraDoMes) avisos.push(`Aba "${aba.nome}": ${foraDoMes} linha(s) com data de outro mês.`);
   }

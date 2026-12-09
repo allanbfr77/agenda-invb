@@ -1,5 +1,5 @@
 // Página pública: agenda do mês, navegação, modo compacto e ações.
-import { MESES, isoData, formatarDescricao } from './formato.js';
+import { MESES, isoData } from './formato.js';
 import { agruparPorDia, agruparPorSemana, compactar } from './agenda.js';
 import { desenharSeletor, mesInicial, INICIO_AGENDA } from './seletor-mes.js';
 import { carregarMes, mesEmCache, mesesComDados } from './dados.js';
@@ -20,15 +20,12 @@ const estado = {
 // ── Desenho ─────────────────────────────────────────────────────────────
 function htmlItem(it) {
   const hora = it.horario ? `<span class="hora">${esc(it.horario)}</span>` : '';
-  const desc = formatarDescricao(it.descricao);
-  // Dia só com descrição (FERIADO…): a descrição é o título.
-  const titulo = it.programacao || (desc && !desc.aviso ? desc.texto : '');
+  // Dia só com rótulo (Feriado…): o rótulo é o título.
+  const titulo = it.programacao || it.descricao;
   const prog = titulo ? `<div class="prog">${esc(titulo)}</div>` : '';
-  let extra = '';
-  if (desc && (it.programacao || desc.aviso)) {
-    extra = desc.aviso ? `<p class="aviso-item">${esc(desc.texto)}</p>` : `<span class="pilula">${esc(desc.texto)}</span>`;
-  }
-  return `<li class="item${it.horario ? '' : ' sem-hora'}">${hora}<div>${prog}${extra}</div></li>`;
+  const rotulo = it.programacao && it.descricao ? `<p class="obs-rotulo">${esc(it.descricao)}</p>` : '';
+  const explicacao = it.observacao ? `<p class="obs-explicacao">${esc(it.observacao)}</p>` : '';
+  return `<li class="item${it.horario ? '' : ' sem-hora'}">${hora}<div>${prog}${rotulo}${explicacao}</div></li>`;
 }
 
 function htmlDia(d) {

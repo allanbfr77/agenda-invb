@@ -1,14 +1,15 @@
 // Texto para o WhatsApp, arquivo .ics e compartilhamento.
-import { MESES, DIAS_CURTOS, formatarDescricao } from './formato.js';
+import { MESES, DIAS_CURTOS } from './formato.js';
 import { compactar } from './agenda.js';
 
 const LEMA = 'Venha adorar conosco!';
 const IGREJA = 'Nova Vida Botafogo';
 
 function linhaItem(it) {
-  const desc = formatarDescricao(it.descricao)?.texto;
-  return [it.horario && `${it.horario} —`, it.programacao, it.programacao && desc && '·',
-    desc && (it.programacao ? `_${desc}_` : desc)].filter(Boolean).join(' ');
+  const rotulo = it.descricao && (it.programacao ? `_${it.descricao}_` : it.descricao);
+  const explicacao = it.observacao && `(${it.observacao})`;
+  return [it.horario && `${it.horario} —`, it.programacao, it.programacao && it.descricao && '·', rotulo, explicacao]
+    .filter(Boolean).join(' ');
 }
 
 /** Agenda do mês em texto com a formatação do WhatsApp. */
@@ -57,13 +58,15 @@ export function arquivoIcs(dias, ano, mes) {
   for (const d of dias) {
     for (const it of d.itens) {
       const nome = [it.programacao, it.descricao].filter(Boolean).join(' · ');
+      // A explicação vai na descrição do evento (vírgula e ponto e vírgula escapados, como pede o .ics).
+      const extra = it.observacao ? [`DESCRIPTION:${it.observacao.replace(/[\\,;]/g, c => '\\' + c)}`] : [];
       const horas = [...String(it.horario || '').matchAll(/(\d{1,2})h(\d{2})?/g)].map(x => [+x[1], +(x[2] || 0)]);
       const intervalo = /às|até|-/.test(it.horario || '') && horas.length === 2;
       const inicios = intervalo ? [horas[0]] : horas;
       if (!inicios.length) {
         out.push('BEGIN:VEVENT', `UID:${d.iso}-${n++}@agenda.invbotafogo.com.br`,
           `DTSTART;VALUE=DATE:${compacta(d.iso)}`, `DTEND;VALUE=DATE:${compacta(diaSeguinte(d.iso))}`,
-          `SUMMARY:${nome}`, 'END:VEVENT');
+          `SUMMARY:${nome}`, ...extra, 'END:VEVENT');
         continue;
       }
       for (const [h, m] of inicios) {
@@ -71,7 +74,7 @@ export function arquivoIcs(dias, ano, mes) {
         if (intervalo) { [fh, fm] = horas[1]; if (fh < h) fimIso = diaSeguinte(d.iso); }
         else if (fh > 23) { fh -= 24; fimIso = diaSeguinte(d.iso); }
         out.push('BEGIN:VEVENT', `UID:${d.iso}-${n++}@agenda.invbotafogo.com.br`,
-          `DTSTART:${quando(d.iso, h, m)}`, `DTEND:${quando(fimIso, fh, fm)}`, `SUMMARY:${nome}`, 'END:VEVENT');
+          `DTSTART:${quando(d.iso, h, m)}`, `DTEND:${quando(fimIso, fh, fm)}`, `SUMMARY:${nome}`, ...extra, 'END:VEVENT');
       }
     }
   }

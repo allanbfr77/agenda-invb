@@ -193,14 +193,10 @@ a { color: var(--gold-hi); }
 .item.sem-hora { grid-template-columns: minmax(0, 1fr); }
 .hora { font-weight: 700; font-size: 14px; color: var(--gold); font-variant-numeric: tabular-nums; padding-top: 2px; }
 .prog { font-weight: 700; font-size: 15px; line-height: 1.35; letter-spacing: .01em; overflow-wrap: break-word; hyphens: auto; }
-.pilula {
-  display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 8px;
-  font-size: 12px; font-weight: 700; letter-spacing: .04em; line-height: 1.4;
-  color: var(--gold-hi); background: rgba(230, 178, 62, .12); border: 1px solid var(--line);
-  overflow-wrap: break-word;
-}
 .dia.nota .prog { color: var(--gold-hi); }
-.aviso-item { margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--gold-hi); overflow-wrap: break-word; }
+/* Observação: rótulo dourado em negrito e explicação opcional em cinza, sem caixa. */
+.obs-rotulo { margin-top: 4px; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--gold); overflow-wrap: break-word; }
+.obs-explicacao { margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--dim); overflow-wrap: break-word; }
 .secao-titulo--outros { margin-top: 4px; }
 
 /* ── Modo compacto: Toda semana ── */

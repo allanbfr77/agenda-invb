@@ -48,27 +48,3 @@ export function minutosDe(horario) {
   const m = String(horario || '').match(/(\d{1,2})h(\d{2})?/);
   return m ? Number(m[1]) * 60 + Number(m[2] || 0) : 9999;
 }
-
-// ── Descrições: etiqueta curta ou aviso ─────────────────────────────────
-const LIMITE_ETIQUETA = 28;
-// Palavras que voltam com a grafia certa depois de passar o aviso para minúsculas.
-const GRAFIAS = ['Senhor', 'Deus', 'Jesus', 'Cristo', 'Espírito Santo', 'Páscoa', 'Natal', 'Pentecostes',
-  'Nova Vida', 'Botafogo', 'EBD', 'INVB'];
-
-function textoNormal(s) {
-  let t = s.toLowerCase().replace(/(^|[.!?]\s+)(\p{L})/gu, (_, a, l) => a + l.toUpperCase());
-  for (const g of GRAFIAS) t = t.replace(new RegExp('(?<!\\p{L})' + g.toLowerCase() + '(?!\\p{L})', 'gu'), g);
-  return t;
-}
-
-/**
- * Como mostrar uma descrição. Curta e sem pontuação → etiqueta em caixa alta.
- * Longa ou com pontuação → aviso em texto normal (o que veio em caixa alta passa a texto normal;
- * o que já foi digitado em texto normal fica como está).
- */
-export function formatarDescricao(d) {
-  const s = d == null ? '' : String(d).trim().replace(/\s+/g, ' ');
-  if (!s) return null;
-  if (s.length <= LIMITE_ETIQUETA && !/[.,:;!?]/.test(s)) return { texto: s.toUpperCase(), aviso: false };
-  return { texto: s === s.toUpperCase() ? textoNormal(s) : s, aviso: true };
-}

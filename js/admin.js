@@ -94,6 +94,7 @@ function htmlEvento(ev, i, total) {
     <button class="ev__texto" data-acao="editar" data-id="${ev.id}" aria-label="Editar ${esc(titulo)}">
       <span class="ev__linha"><span class="ev__prog">${esc(titulo)}</span>${ev.horario ? `<span class="ev__hora">${esc(ev.horario)}</span>` : ''}</span>
       ${ev.programacao && ev.descricao ? `<span class="ev__desc">${esc(ev.descricao)}</span>` : ''}
+      ${ev.observacao ? `<span class="ev__obs">${esc(ev.observacao)}</span>` : ''}
     </button>
     <span class="ev__botoes">
       <button class="icone" data-acao="subir" data-id="${ev.id}" aria-label="Subir" ${i === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
@@ -183,6 +184,7 @@ function abrirFormulario(ev) {
   $('ev-prog').value = ev.programacao || '';
   $('ev-hora').value = ev.horario || '';
   $('ev-desc').value = ev.descricao || '';
+  $('ev-obs').value = ev.observacao || '';
   $('ev-erro').hidden = true;
   $('dlg-evento').showModal();
   (ev.id ? $('ev-prog') : $('ev-prog')).focus();
@@ -198,6 +200,7 @@ $('form-evento').addEventListener('submit', async e => {
     ev = prepararEvento({
       id: base.id, data: $('ev-data').value,
       programacao: $('ev-prog').value, horario: $('ev-hora').value, descricao: $('ev-desc').value,
+      observacao: $('ev-obs').value,
     });
   } catch (err) {
     $('ev-erro').textContent = err.message;
