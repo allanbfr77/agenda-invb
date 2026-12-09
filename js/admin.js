@@ -4,7 +4,7 @@ import { agruparPorDia } from './agenda.js';
 import { mesInicial, INICIO_AGENDA } from './seletor-mes.js';
 import { criarMenuMeses } from './menu-meses.js';
 import {
-  carregarMes, mesesComDados, salvarEvento, apagarEvento, reordenar,
+  carregarMes, mesesComDados, salvarEvento, apagarEvento, reordenar, marcarSiteOficial,
   entrar, sair, sessaoAtual, ehAdmin,
 } from './dados.js';
 import { prepararEvento, mover, sugestoes } from './admin-logica.js';
@@ -98,6 +98,11 @@ function htmlEvento(ev, i, total) {
       ${ev.observacao ? `<span class="ev__obs">${esc(ev.observacao)}</span>` : ''}
     </button>
     <span class="ev__botoes">
+      <label class="site-oficial" title="Mostrar no site oficial (invbotafogo.com.br)">
+        <input type="checkbox" data-site="${ev.id}" ${ev.site_oficial ? 'checked' : ''}
+          aria-label="Mostrar ${esc(titulo)} de ${ev.data.slice(8)}/${ev.data.slice(5, 7)} no site oficial" />
+        <span aria-hidden="true">Site</span>
+      </label>
       <button class="icone" data-acao="subir" data-id="${ev.id}" aria-label="Subir" ${i === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
       <button class="icone" data-acao="descer" data-id="${ev.id}" aria-label="Descer" ${i === total - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button>
       <button class="icone apagar" data-acao="apagar" data-id="${ev.id}" aria-label="Apagar"><i class="fa-regular fa-trash-can"></i></button>
@@ -105,12 +110,18 @@ function htmlEvento(ev, i, total) {
   </div>`;
 }
 
+function desenharResumo() {
+  const dias = new Set(estado.eventos.map(e => e.data)).size;
+  const itens = estado.eventos.length;
+  const noSite = estado.eventos.filter(e => e.site_oficial).length;
+  $('resumo').innerHTML = `<b>${dias}</b> ${dias === 1 ? 'dia' : 'dias'} com programação · <b>${itens}</b> ${itens === 1 ? 'item' : 'itens'} · <b>${noSite}</b> no site oficial`;
+}
+
 function desenhar() {
   const { ano, mes } = estado;
   const dias = agruparPorDia(estado.eventos, ano, mes, { incluirVazios: true });
   $('titulo').innerHTML = `${MESES[mes - 1]} <small>${ano}</small>`;
-  const comItens = dias.filter(d => d.itens.length).length;
-  $('resumo').innerHTML = `<b>${comItens}</b> ${comItens === 1 ? 'dia' : 'dias'} com programação · <b>${estado.eventos.length}</b> ${estado.eventos.length === 1 ? 'item' : 'itens'}`;
+  desenharResumo();
   $('lista').innerHTML = dias.map(d => {
     const cls = ['linha-dia', d.fimDeSemana && 'fds', !d.itens.length && 'vazio', d.iso === hojeIso && 'hoje'].filter(Boolean).join(' ');
     return `<article class="${cls}">
@@ -253,6 +264,26 @@ $('lista').addEventListener('click', async e => {
     await recarregar();
   } catch (err) {
     toast(`Não foi possível gravar: ${err.message}`);
+  }
+});
+
+// Caixinha "Site": grava na hora; se falhar, volta ao estado anterior.
+$('lista').addEventListener('change', async e => {
+  const caixa = e.target.closest('input[data-site]');
+  if (!caixa) return;
+  const ev = estado.eventos.find(x => x.id === Number(caixa.dataset.site));
+  if (!ev) return;
+  caixa.disabled = true;
+  try {
+    await marcarSiteOficial(ev.id, caixa.checked);
+    ev.site_oficial = caixa.checked;
+    toast(caixa.checked ? 'Vai aparecer no site oficial' : 'Saiu do site oficial');
+    desenharResumo();
+  } catch (err) {
+    caixa.checked = !caixa.checked;
+    toast(`Não foi possível gravar: ${err.message}`);
+  } finally {
+    caixa.disabled = false;
   }
 });
 

@@ -25,7 +25,7 @@ npm test
 
 ## Colocar no ar (uma vez)
 
-1. **Banco.** No Supabase do `meta-biblica`, abra *SQL Editor*, cole e rode `sql/001_agenda.sql`. Depois rode `sql/verificar.sql` (não grava nada) e confira que todas as linhas dizem `ok`. Em seguida rode `sql/002_observacoes.sql` (rótulo e explicação das observações).
+1. **Banco.** No Supabase do `meta-biblica`, abra *SQL Editor*, cole e rode `sql/001_agenda.sql`. Depois rode `sql/verificar.sql` (não grava nada) e confira que todas as linhas dizem `ok`. Em seguida rode `sql/002_observacoes.sql` (rótulo e explicação das observações) e `sql/003_site_oficial.sql` (caixinha "Site" do admin).
 2. **Repositório.** Crie o repositório `agenda-invb` no GitHub e envie este projeto. Em *Settings → Pages*, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`. O arquivo `CNAME` já aponta para `agenda.invbotafogo.com.br`.
 3. **Domínio.** No painel de DNS de `invbotafogo.com.br`, crie um registro `CNAME` com nome `agenda` e valor `allanbfr77.github.io`. Quando o GitHub confirmar o domínio, marque *Enforce HTTPS*.
 4. **Dados.** Abra `https://agenda.invbotafogo.com.br/admin.html`, entre com a conta de administrador e use **Importar planilha** com o `.xlsx` de 2027. Confira o resumo por mês antes de gravar.

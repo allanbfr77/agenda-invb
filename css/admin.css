@@ -64,7 +64,15 @@ body.admin { --acoes-h: 0px; }
 .ev__hora { font-weight: 700; font-size: 13px; color: var(--gold); font-variant-numeric: tabular-nums; }
 .ev__desc { font-size: 12px; font-weight: 600; color: #d9d3c7; overflow-wrap: break-word; }
 .ev__obs { font-size: 12px; color: var(--dim); overflow-wrap: break-word; }
-.ev__botoes { display: flex; flex: 0 0 auto; }
+.ev__botoes { display: flex; flex: 0 0 auto; align-items: center; }
+/* Caixinha "Site": a programação aparece em invbotafogo.com.br */
+.site-oficial {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px 0 6px; margin-right: 2px;
+  border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--dim); user-select: none;
+}
+.site-oficial input { width: 18px; height: 18px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+.site-oficial:has(input:checked) { color: var(--gold-hi); background: rgba(230, 178, 62, .1); }
+.site-oficial:has(input:focus-visible) { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
 .icone {
   width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
   color: var(--dim); font-size: 14px;

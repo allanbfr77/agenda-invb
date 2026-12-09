@@ -7,7 +7,7 @@ export const modoMock = new URLSearchParams(location.search).has('mock');
 export const cliente = modoMock ? null : createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const TABELA = 'agenda_eventos';
-const CAMPOS = 'id,data,ordem,programacao,horario,descricao,observacao';
+const CAMPOS = 'id,data,ordem,programacao,horario,descricao,observacao,site_oficial';
 const doisDig = n => String(n).padStart(2, '0');
 const chaveCache = (ano, mes) => `agenda:${ano}-${doisDig(mes)}`;
 
@@ -90,6 +90,12 @@ export async function salvarEvento(ev) {
     ? cliente.from(TABELA).update({ ...dados, atualizado_em: new Date().toISOString() }).eq('id', ev.id)
     : cliente.from(TABELA).insert(dados);
   return erroDe(await q.select(CAMPOS).single());
+}
+
+/** Marca ou desmarca a programação para aparecer no site oficial (invbotafogo.com.br). */
+export async function marcarSiteOficial(id, valor) {
+  if (modoMock) { const lista = await mock(); lista.find(e => e.id === id).site_oficial = valor; return; }
+  erroDe(await cliente.from(TABELA).update({ site_oficial: valor }).eq('id', id));
 }
 
 export async function apagarEvento(id) {
