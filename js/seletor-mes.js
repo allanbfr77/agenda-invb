@@ -40,14 +40,6 @@ export function mesVigente(hoje = new Date()) {
   return `${hoje.getFullYear()}-${doisDig(hoje.getMonth() + 1)}`;
 }
 
-/** Preenche o <select> com as opções e marca o mês aberto. */
-export function desenharSeletor(select, mesesComDados, ano, mes) {
-  const aberto = `${ano}-${doisDig(mes)}`;
-  select.innerHTML = opcoesDeMes(mesInicial(), mesesComDados, aberto)
-    .map(o => `<option value="${o.chave}"${o.chave === aberto ? ' selected' : ''}>${o.nome}${o.vazio ? ' · vazio' : ''}</option>`)
-    .join('');
-}
-
 /** Opções do menu agrupadas por ano, com o nome curto do mês (Jan, Fev…). */
 export function gruposPorAno(opcoes) {
   const grupos = [];

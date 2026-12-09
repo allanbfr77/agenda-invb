@@ -1,7 +1,8 @@
 // Área de admin: login, editor do mês e importação.
 import { MESES, isoData } from './formato.js';
 import { agruparPorDia } from './agenda.js';
-import { desenharSeletor, mesInicial, INICIO_AGENDA } from './seletor-mes.js';
+import { mesInicial, INICIO_AGENDA } from './seletor-mes.js';
+import { criarMenuMeses } from './menu-meses.js';
 import {
   carregarMes, mesesComDados, salvarEvento, apagarEvento, reordenar,
   entrar, sair, sessaoAtual, ehAdmin,
@@ -122,8 +123,10 @@ function desenhar() {
   }).join('');
 }
 
+const menuMeses = criarMenuMeses($('btn-meses'), $('menu-meses'), (a, m) => irPara(a, m));
 function desenharMeses() {
-  desenharSeletor($('meses'), estado.meses, estado.ano, estado.mes);
+  $('meses-rotulo').textContent = `${MESES[estado.mes - 1]} ${estado.ano}`;
+  menuMeses.desenhar(estado.meses, estado.ano, estado.mes);
 }
 
 async function irPara(ano, mes) {
@@ -259,10 +262,6 @@ window.addEventListener('hashchange', () => {
 });
 $('anterior').addEventListener('click', () => andar(-1));
 $('proximo').addEventListener('click', () => andar(1));
-$('meses').addEventListener('change', e => {
-  const [a, m] = e.target.value.split('-').map(Number);
-  irPara(a, m);
-});
 
 // ── Importação ──────────────────────────────────────────────────────────
 const abrirImportacao = configurarImportacao({

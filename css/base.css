@@ -143,14 +143,16 @@ a { color: var(--gold-hi); }
 /* Admin: o mesmo menu, em formato de botão */
 .controles { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
 .seletor-mes { position: relative; display: inline-flex; flex: 0 1 300px; min-width: 0; }
-.seletor-mes select {
-  appearance: none; -webkit-appearance: none; width: 100%; min-height: 46px;
-  padding: 0 44px 0 18px; border-radius: 999px; cursor: pointer;
+.seletor-mes__botao {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 46px;
+  padding: 0 18px; border-radius: 999px; cursor: pointer;
   font: inherit; font-size: 15px; font-weight: 700; color: var(--paper);
-  border: 1px solid var(--line); background: rgba(230, 178, 62, .08); color-scheme: dark;
+  border: 1px solid var(--line); background: rgba(230, 178, 62, .08);
 }
-.seletor-mes select option { background: #17140f; color: var(--paper); font-weight: 600; }
-.seletor-mes i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--gold-hi); font-size: 13px; pointer-events: none; }
+.seletor-mes__botao i { color: var(--gold-hi); font-size: 13px; transition: transform .2s; }
+.seletor-mes__botao[aria-expanded="true"] i { transform: rotate(180deg); }
+.seletor-mes__botao:focus { outline: none; }
+.seletor-mes__botao:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 
 /* ── Compartilhar ── */
 .compartilhar { display: grid; gap: 10px; }
