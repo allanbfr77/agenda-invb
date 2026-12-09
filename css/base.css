@@ -102,7 +102,22 @@ a { color: var(--gold-hi); }
 .seta:hover:not(:disabled) { background: rgba(230, 178, 62, .18); }
 .seta:disabled { opacity: .3; cursor: default; }
 
-/* ── Menu suspenso de meses ── */
+/* ── Título que abre o menu de meses ── */
+.titulo-seletor {
+  position: relative; display: inline-flex; align-items: baseline; gap: .28em; white-space: nowrap;
+  cursor: pointer; border-radius: 10px;
+}
+.titulo-seletor > i { font-size: .38em; color: var(--gold-hi); transform: translateY(-.2em); transition: transform .2s; }
+.titulo-seletor:hover > i { transform: translateY(-.05em); }
+.titulo-seletor select {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  appearance: none; -webkit-appearance: none; border: 0; font-size: 16px; color-scheme: dark;
+}
+.titulo-seletor select option { background: #17140f; color: var(--paper); }
+.titulo-seletor:focus-within { outline: 2px solid var(--gold-hi); outline-offset: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Admin: o mesmo menu, em formato de botão */
 .controles { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
 .seletor-mes { position: relative; display: inline-flex; flex: 0 1 300px; min-width: 0; }
 .seletor-mes select {
@@ -110,32 +125,29 @@ a { color: var(--gold-hi); }
   padding: 0 44px 0 18px; border-radius: 999px; cursor: pointer;
   font: inherit; font-size: 15px; font-weight: 700; color: var(--paper);
   border: 1px solid var(--line); background: rgba(230, 178, 62, .08); color-scheme: dark;
-  text-overflow: ellipsis;
 }
-.seletor-mes select:hover { background: rgba(230, 178, 62, .16); }
-.seletor-mes select:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 .seletor-mes select option { background: #17140f; color: var(--paper); font-weight: 600; }
 .seletor-mes i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--gold-hi); font-size: 13px; pointer-events: none; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Compartilhar ── */
+.compartilhar { display: grid; gap: 10px; }
+.compartilhar__titulo { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); }
 
 /* ── Botões de compartilhar: três do mesmo tamanho ── */
-.botoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 560px; }
+.botoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 620px; }
 .btn-acao {
   min-height: 50px; padding: 0 12px; border-radius: 14px;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font-size: 14px; font-weight: 700; white-space: nowrap;
+  font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center;
   border: 1px solid var(--line); background: rgba(246, 245, 241, .06); color: var(--paper);
   transition: background .2s, opacity .2s;
 }
 .btn-acao i { color: var(--gold-hi); font-size: 15px; }
 .btn-acao:hover:not(:disabled) { background: rgba(246, 245, 241, .12); }
-.btn-acao--ouro { background: var(--gold); border-color: var(--gold); color: var(--ink); }
-.btn-acao--ouro i { color: var(--ink); }
-.btn-acao--ouro:hover:not(:disabled) { background: var(--gold-hi); }
 .btn-acao:disabled { opacity: .4; cursor: not-allowed; }
 
 /* ── Alternância do modo compacto ── */
-.switch { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; user-select: none; position: relative; }
+.switch { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; user-select: none; position: relative; }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .track { width: 46px; height: 26px; border-radius: 999px; background: rgba(246, 245, 241, .22); position: relative; transition: background .2s; flex: 0 0 auto; }
 .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); transition: transform .2s; }
@@ -152,8 +164,12 @@ a { color: var(--gold-hi); }
 .vazio-msg { text-align: center; padding: 40px 18px; color: var(--dim); }
 .vazio-msg i { display: block; font-size: 28px; color: var(--gold); margin-bottom: 12px; }
 
-/* ── Lista de dias ── */
-.dias { display: grid; gap: 12px; }
+/* ── Lista de dias, por semana ── */
+#conteudo { display: grid; gap: 26px; }
+.semana { display: grid; gap: 10px; }
+.semana__titulo { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+.semana__titulo::after { content: ""; flex: 1; height: 1px; background: var(--fio); }
+.dias { display: grid; gap: 10px; }
 .dia {
   display: flex; border-radius: 14px; overflow: hidden;
   border: 1px solid var(--fio); background: var(--glass);
@@ -164,13 +180,12 @@ a { color: var(--gold-hi); }
   padding: 14px 0; border-right: 1px solid var(--fio); background: rgba(246, 245, 241, .04);
 }
 .data .num { font-size: 28px; font-weight: 700; line-height: 1; }
-.data .dow { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--dim); }
+.data .dow { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--dim); }
 .dia.fds .data { background: rgba(230, 178, 62, .1); border-right-color: var(--line); }
 .dia.fds .data .dow { color: var(--gold); }
-.dia.nota { border-color: var(--line); }
-.dia.nota .data { background: linear-gradient(160deg, var(--gold-hi), var(--gold)); color: var(--ink); border-right: 0; }
-.dia.nota .data .dow { color: var(--ink); }
-.hoje-selo { font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 2px 6px; border-radius: 5px; background: var(--gold); color: var(--ink); margin-top: 4px; }
+/* Feriado e dias só com aviso: mesmo cartão, borda tracejada e texto dourado. */
+.dia.nota { border: 1px dashed rgba(230, 178, 62, .55); background: rgba(20, 20, 22, .45); }
+.hoje-selo { font-size: 12px; font-weight: 700; letter-spacing: 1px; padding: 2px 6px; border-radius: 5px; background: var(--gold); color: var(--ink); margin-top: 4px; }
 
 .itens { flex: 1; min-width: 0; list-style: none; padding: 6px 18px; }
 .item { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; }
@@ -185,6 +200,8 @@ a { color: var(--gold-hi); }
   overflow-wrap: break-word;
 }
 .dia.nota .prog { color: var(--gold-hi); }
+.aviso-item { margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--gold-hi); overflow-wrap: break-word; }
+.secao-titulo--outros { margin-top: 4px; }
 
 /* ── Modo compacto: Toda semana ── */
 .secao-titulo { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-top: 6px; }
@@ -228,6 +245,16 @@ a { color: var(--gold-hi); }
   background: var(--paper); color: var(--ink); font-weight: 600; text-align: center;
 }
 .toast.mostrar { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── Celular: setas sobem para a linha do "Agenda" e o título usa a largura toda ── */
+@media (max-width: 480px) {
+  .abertura { align-items: center; row-gap: 6px; }
+  .abertura > div:first-child { display: contents; }
+  .abertura .kicker { grid-column: 1; grid-row: 1; }
+  .abertura .setas { grid-column: 2; grid-row: 1; }
+  .abertura .seta { width: 40px; height: 40px; font-size: 14px; }
+  .abertura .titulo-mes { grid-column: 1 / -1; grid-row: 2; margin-top: 0; font-size: clamp(1.9rem, 10vw, 2.6rem); }
+}
 
 /* ── Celular ── */
 @media (max-width: 560px) {

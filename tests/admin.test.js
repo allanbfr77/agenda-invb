@@ -41,3 +41,8 @@ test('anoDaImportacao: um ano só; vários anos ou nada é erro', () => {
   assert.throws(() => anoDaImportacao([{ data: '2027-01-03' }, { data: '2028-01-02' }]), /mais de um ano/);
   assert.throws(() => anoDaImportacao([]), /Nenhuma programação/);
 });
+
+test('prepararEvento: aviso longo fica como digitado, sem caixa alta', () => {
+  assert.equal(prepararEvento({ data: '2027-01-21', programacao: 'culto', horario: '19:30', descricao: 'Horário especial: não haverá oração pela manhã' }).descricao,
+    'Horário especial: não haverá oração pela manhã');
+});

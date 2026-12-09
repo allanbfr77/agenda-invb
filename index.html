@@ -24,36 +24,37 @@
 </header>
 
 <main class="page">
-  <section class="abertura" aria-live="polite">
+  <section class="abertura">
     <div>
       <span class="kicker">Agenda</span>
-      <h1 class="titulo-mes" id="titulo">—</h1>
+      <h1 class="titulo-mes">
+        <label class="titulo-seletor">
+          <span id="titulo" aria-live="polite">—</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          <select id="meses" aria-label="Escolher mês"></select>
+        </label>
+      </h1>
     </div>
     <div class="setas">
       <button class="seta" id="anterior" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
       <button class="seta" id="proximo" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
-    <p class="resumo" id="resumo"></p>
   </section>
 
-  <div class="controles">
-    <label class="seletor-mes">
-      <span class="sr-only">Escolher mês</span>
-      <select id="meses"></select>
-      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-    </label>
-    <label class="switch">
-      <input type="checkbox" id="compacto" />
-      <span class="track" aria-hidden="true"></span>
-      Modo compacto
-    </label>
-  </div>
+  <label class="switch">
+    <input type="checkbox" id="compacto" />
+    <span class="track" aria-hidden="true"></span>
+    Modo compacto
+  </label>
 
-  <div class="botoes" role="group" aria-label="Compartilhar o mês">
-    <button class="btn-acao btn-acao--ouro" id="btn-imagem" disabled><i class="fa-solid fa-image"></i><span>Imagem</span></button>
-    <button class="btn-acao" id="btn-texto" disabled aria-label="Copiar como texto"><i class="fa-regular fa-copy"></i><span>Texto</span></button>
-    <button class="btn-acao" id="btn-ics" disabled aria-label="Adicionar à agenda do celular"><i class="fa-regular fa-calendar-plus"></i><span>Agenda</span></button>
-  </div>
+  <section class="compartilhar" aria-labelledby="compartilhar-titulo">
+    <h2 class="compartilhar__titulo" id="compartilhar-titulo">Compartilhar</h2>
+    <div class="botoes">
+      <button class="btn-acao" id="btn-imagem" disabled><i class="fa-regular fa-image"></i><span>Imagem</span></button>
+      <button class="btn-acao" id="btn-texto" disabled aria-label="Copiar como texto"><i class="fa-regular fa-copy"></i><span>Texto</span></button>
+      <button class="btn-acao" id="btn-ics" disabled><i class="fa-regular fa-calendar-plus"></i><span>Salvar no calendário</span></button>
+    </div>
+  </section>
 
   <p class="aviso" id="aviso" hidden></p>
   <div id="conteudo"><div class="dias"><div class="carregando"></div><div class="carregando"></div></div></div>

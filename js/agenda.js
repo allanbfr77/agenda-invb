@@ -1,5 +1,5 @@
 // Agrupamento por dia, modo compacto e mês padrão (funções puras).
-import { DIAS_CURTOS, DIAS_PLURAL, partesIso, ddmm, minutosDe } from './formato.js';
+import { MESES, DIAS_CURTOS, DIAS_PLURAL, partesIso, ddmm, minutosDe } from './formato.js';
 
 const doisDig = n => String(n).padStart(2, '0');
 const chaveMes = (ano, mes) => `${ano}-${doisDig(mes)}`;
@@ -28,6 +28,25 @@ export function agruparPorDia(eventos, ano, mes, { incluirVazios = false } = {})
     d.soDescricao = d.itens.length > 0 && d.itens.every(i => !i.programacao);
   }
   return dias;
+}
+
+/** Dias agrupados por semana (domingo a sábado), com rótulo recortado no mês: '03 a 09 de janeiro'. */
+export function agruparPorSemana(dias) {
+  const semanas = [];
+  for (const d of dias) {
+    const { ano, mes, dia, dow } = partesIso(d.iso);
+    const inicio = Math.max(1, dia - dow);
+    let s = semanas.at(-1);
+    if (!s || s.inicio !== inicio) {
+      const fim = Math.min(diasNoMes(ano, mes), dia - dow + 6);
+      const nome = MESES[mes - 1].toLowerCase();
+      const rotulo = inicio === fim ? `${doisDig(inicio)} de ${nome}` : `${doisDig(inicio)} a ${doisDig(fim)} de ${nome}`;
+      s = { inicio, rotulo, dias: [] };
+      semanas.push(s);
+    }
+    s.dias.push(d);
+  }
+  return semanas.map(({ rotulo, dias }) => ({ rotulo, dias }));
 }
 
 const ORDEM_DOW = [0, 1, 2, 3, 4, 5, 6];

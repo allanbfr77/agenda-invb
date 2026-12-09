@@ -1,11 +1,11 @@
 // Regras do admin sem tela (testadas em tests/admin.test.js).
-import { maiusculas, normalizarHorario } from './formato.js';
+import { maiusculas, normalizarHorario, formatarDescricao } from './formato.js';
 
 /** Valida e padroniza o formulário de um evento. Lança Error com mensagem para o usuário. */
 export function prepararEvento({ id, data, ordem, programacao, horario, descricao }) {
   if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data)) throw new Error('Escolha a data.');
   const prog = maiusculas(programacao) || null;
-  const desc = maiusculas(descricao) || null;
+  const desc = formatarDescricao(descricao)?.texto ?? null;
   if (!prog && !desc) throw new Error('Preencha a programação ou a descrição.');
   const hora = horario && String(horario).trim() ? normalizarHorario(String(horario).trim()) : null;
   const ev = { data, programacao: prog, horario: hora, descricao: desc };

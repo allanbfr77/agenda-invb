@@ -1,13 +1,14 @@
 // Texto para o WhatsApp, arquivo .ics e compartilhamento.
-import { MESES, DIAS_CURTOS } from './formato.js';
+import { MESES, DIAS_CURTOS, formatarDescricao } from './formato.js';
 import { compactar } from './agenda.js';
 
 const LEMA = 'Venha adorar conosco!';
 const IGREJA = 'Nova Vida Botafogo';
 
 function linhaItem(it) {
-  return [it.horario && `${it.horario} —`, it.programacao, it.programacao && it.descricao && '·',
-    it.descricao && (it.programacao ? `_${it.descricao}_` : it.descricao)].filter(Boolean).join(' ');
+  const desc = formatarDescricao(it.descricao)?.texto;
+  return [it.horario && `${it.horario} —`, it.programacao, it.programacao && desc && '·',
+    desc && (it.programacao ? `_${desc}_` : desc)].filter(Boolean).join(' ');
 }
 
 /** Agenda do mês em texto com a formatação do WhatsApp. */

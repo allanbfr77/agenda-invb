@@ -1,6 +1,6 @@
 // Página pública: agenda do mês, navegação, modo compacto e ações.
-import { MESES, isoData } from './formato.js';
-import { agruparPorDia, compactar } from './agenda.js';
+import { MESES, isoData, formatarDescricao } from './formato.js';
+import { agruparPorDia, agruparPorSemana, compactar } from './agenda.js';
 import { desenharSeletor, mesInicial, INICIO_AGENDA } from './seletor-mes.js';
 import { carregarMes, mesEmCache, mesesComDados } from './dados.js';
 import { textoWhatsApp, arquivoIcs, compartilharOuBaixar } from './compartilhar.js';
@@ -20,11 +20,15 @@ const estado = {
 // ── Desenho ─────────────────────────────────────────────────────────────
 function htmlItem(it) {
   const hora = it.horario ? `<span class="hora">${esc(it.horario)}</span>` : '';
-  const prog = it.programacao ? `<div class="prog">${esc(it.programacao)}</div>` : '';
-  const pil = it.descricao
-    ? (it.programacao ? `<span class="pilula">${esc(it.descricao)}</span>` : `<div class="prog">${esc(it.descricao)}</div>`)
-    : '';
-  return `<li class="item${it.horario ? '' : ' sem-hora'}">${hora}<div>${prog}${pil}</div></li>`;
+  const desc = formatarDescricao(it.descricao);
+  // Dia só com descrição (FERIADO…): a descrição é o título.
+  const titulo = it.programacao || (desc && !desc.aviso ? desc.texto : '');
+  const prog = titulo ? `<div class="prog">${esc(titulo)}</div>` : '';
+  let extra = '';
+  if (desc && (it.programacao || desc.aviso)) {
+    extra = desc.aviso ? `<p class="aviso-item">${esc(desc.texto)}</p>` : `<span class="pilula">${esc(desc.texto)}</span>`;
+  }
+  return `<li class="item${it.horario ? '' : ' sem-hora'}">${hora}<div>${prog}${extra}</div></li>`;
 }
 
 function htmlDia(d) {
@@ -34,6 +38,14 @@ function htmlDia(d) {
     <div class="data"><span class="num">${d.dia}</span><span class="dow">${d.dowCurto}</span>${hoje}</div>
     <ul class="itens">${d.itens.map(htmlItem).join('')}</ul>
   </article>`;
+}
+
+/** Dias em uma coluna, separados por semana. */
+function htmlSemanas(dias) {
+  return agruparPorSemana(dias).map(s => `<section class="semana">
+    <h3 class="semana__titulo">${s.rotulo}</h3>
+    <div class="dias">${s.dias.map(htmlDia).join('')}</div>
+  </section>`).join('');
 }
 
 function htmlFixos(fixos) {
@@ -56,9 +68,6 @@ function desenhar() {
   $('compacto').checked = estado.compacto;
 
   const itens = dias.reduce((n, d) => n + d.itens.length, 0);
-  $('resumo').innerHTML = itens
-    ? `<b>${dias.length}</b> ${dias.length === 1 ? 'dia' : 'dias'} · <b>${itens}</b> ${itens === 1 ? 'programação' : 'programações'}`
-    : '';
 
   for (const b of ['btn-imagem', 'btn-texto', 'btn-ics']) {
     $(b).disabled = !itens;
@@ -73,11 +82,11 @@ function desenhar() {
     const { fixos, outros } = compactar(dias);
     if (fixos.length) {
       $('conteudo').innerHTML = htmlFixos(fixos)
-        + (outros.length ? `<h2 class="secao-titulo" style="margin-top:24px">Outros eventos</h2><div class="dias" style="margin-top:12px">${outros.map(htmlDia).join('')}</div>` : '');
+        + (outros.length ? `<h2 class="secao-titulo secao-titulo--outros">Outros eventos</h2>${htmlSemanas(outros)}` : '');
       return;
     }
   }
-  $('conteudo').innerHTML = `<div class="dias">${dias.map(htmlDia).join('')}</div>`;
+  $('conteudo').innerHTML = htmlSemanas(dias);
 }
 
 function desenharMeses() {

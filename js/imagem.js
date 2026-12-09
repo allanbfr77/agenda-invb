@@ -1,5 +1,5 @@
 // Imagem do mês para o WhatsApp: 1080 × 1920, uma só, só datas com algo cadastrado.
-import { MESES } from './formato.js';
+import { MESES, formatarDescricao } from './formato.js';
 import { compactar } from './agenda.js';
 
 const W = 1080, H = 1920, HEAD = 210, FOOT = 122, P = 34, GAP = 20, ESCALA = 2;
@@ -77,8 +77,9 @@ function ret(ctx, x, y, w, h, r) {
 }
 
 /** Título e pílula de um item: dia só com descrição mostra a descrição como título. */
-const titulo = it => it.programacao || it.descricao || '';
-const pilula = it => (it.programacao && it.descricao) || '';
+const desc = it => formatarDescricao(it.descricao)?.texto ?? '';
+const titulo = it => it.programacao || desc(it);
+const pilula = it => (it.programacao && desc(it)) || '';
 
 function medirDia(ctx, d, k, colW) {
   const dateW = 92 * k, pad = 16 * k, cx = dateW + 20 * k, timeW = 112 * k, tw = colW - cx - 18 * k - timeW;
