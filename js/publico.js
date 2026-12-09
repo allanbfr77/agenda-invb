@@ -1,7 +1,7 @@
 // Página pública: agenda do mês, navegação, modo compacto e ações.
 import { MESES, isoData } from './formato.js';
 import { agruparPorDia, compactar } from './agenda.js';
-import { desenharSeletor, mesVigente } from './seletor-mes.js';
+import { desenharSeletor, mesInicial, INICIO_AGENDA } from './seletor-mes.js';
 import { carregarMes, mesEmCache, mesesComDados } from './dados.js';
 import { textoWhatsApp, arquivoIcs, compartilharOuBaixar } from './compartilhar.js';
 
@@ -91,7 +91,10 @@ function mostrarAviso(texto) {
 
 // ── Navegação ───────────────────────────────────────────────────────────
 async function irPara(ano, mes) {
+  const [ia, im] = INICIO_AGENDA.split('-').map(Number);
+  if (ano * 12 + mes < ia * 12 + im) { ano = ia; mes = im; }
   estado.ano = ano; estado.mes = mes;
+  $('anterior').disabled = ano === ia && mes === im;
   const pedido = ++estado.pedido;
   history.replaceState(null, '', `${location.pathname}${location.search}#${ano}-${String(mes).padStart(2, '0')}`);
   desenharMeses();
@@ -200,9 +203,9 @@ document.addEventListener('keydown', e => {
     desenharMeses();
     return;
   }
-  // Abre sempre no mês vigente.
+  // Abre no mês vigente (ou no início da agenda, se ainda não começou).
   estado.meses = JSON.parse(localStorage.getItem('agenda:meses') || '[]');
-  const [a, m] = mesVigente().split('-').map(Number);
+  const [a, m] = mesInicial().split('-').map(Number);
   irPara(a, m);
   estado.meses = await mesesComDados();
   desenharMeses();

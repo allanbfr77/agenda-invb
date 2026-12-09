@@ -33,3 +33,20 @@ test('mês aberto muito à frente entra no fim', () => {
   assert.equal(ops.at(-1).chave, '2029-05');
   assert.equal(ops[0].chave, '2026-12');
 });
+
+import { mesInicial, INICIO_AGENDA } from '../js/seletor-mes.js';
+
+test('a agenda começa em janeiro de 2027', () => {
+  assert.equal(INICIO_AGENDA, '2027-01');
+});
+
+test('antes do início, abre e lista a partir de jan/2027', () => {
+  assert.equal(mesInicial(new Date(2026, 11, 8)), '2027-01');
+  const ops = opcoesDeMes(mesInicial(new Date(2026, 11, 8)), [], '2027-01');
+  assert.equal(ops[0].chave, '2027-01');
+  assert.ok(!ops.some(o => o.chave === '2026-12'));
+});
+
+test('depois do início, abre no mês vigente', () => {
+  assert.equal(mesInicial(new Date(2027, 4, 20)), '2027-05');
+});

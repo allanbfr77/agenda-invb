@@ -99,7 +99,8 @@ a { color: var(--gold-hi); }
   border: 1px solid var(--line); background: rgba(230, 178, 62, .08); color: var(--gold-hi);
   font-size: 16px; transition: background .2s;
 }
-.seta:hover { background: rgba(230, 178, 62, .18); }
+.seta:hover:not(:disabled) { background: rgba(230, 178, 62, .18); }
+.seta:disabled { opacity: .3; cursor: default; }
 
 /* ── Menu suspenso de meses ── */
 .controles { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }

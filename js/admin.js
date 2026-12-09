@@ -1,7 +1,7 @@
 // Área de admin: login, editor do mês e importação.
 import { MESES, isoData } from './formato.js';
 import { agruparPorDia } from './agenda.js';
-import { desenharSeletor, mesVigente } from './seletor-mes.js';
+import { desenharSeletor, mesInicial, INICIO_AGENDA } from './seletor-mes.js';
 import {
   carregarMes, mesesComDados, salvarEvento, apagarEvento, reordenar,
   entrar, sair, sessaoAtual, ehAdmin,
@@ -56,7 +56,7 @@ async function verificarConta(usuario) {
   estado.meses = await mesesComDados();
   const m = location.hash.match(/^#(\d{4})-(\d{2})$/);
   if (m) irPara(Number(m[1]), Number(m[2]));
-  else { const [a, mm] = mesVigente().split('-').map(Number); irPara(a, mm); }
+  else { const [a, mm] = mesInicial().split('-').map(Number); irPara(a, mm); }
 }
 
 $('form-login').addEventListener('submit', async e => {
@@ -126,7 +126,10 @@ function desenharMeses() {
 }
 
 async function irPara(ano, mes) {
+  const [ia, im] = INICIO_AGENDA.split('-').map(Number);
+  if (ano * 12 + mes < ia * 12 + im) { ano = ia; mes = im; }
   estado.ano = ano; estado.mes = mes;
+  $('anterior').disabled = ano === ia && mes === im;
   const pedido = ++estado.pedido;
   history.replaceState(null, '', `${location.pathname}${location.search}#${ano}-${doisDig(mes)}`);
   desenharMeses();

@@ -26,6 +26,15 @@ export function opcoesDeMes(vigente, mesesComDados, aberto) {
   });
 }
 
+/** Primeiro mês da agenda no site: nada antes disso aparece. */
+export const INICIO_AGENDA = '2027-01';
+
+/** Mês em que a página abre e o menu começa: o vigente, mas nunca antes do início da agenda. */
+export function mesInicial(hoje = new Date()) {
+  const v = mesVigente(hoje);
+  return v < INICIO_AGENDA ? INICIO_AGENDA : v;
+}
+
 /** Mês vigente, 'AAAA-MM', pela data do aparelho. */
 export function mesVigente(hoje = new Date()) {
   return `${hoje.getFullYear()}-${doisDig(hoje.getMonth() + 1)}`;
@@ -34,7 +43,7 @@ export function mesVigente(hoje = new Date()) {
 /** Preenche o <select> com as opções e marca o mês aberto. */
 export function desenharSeletor(select, mesesComDados, ano, mes) {
   const aberto = `${ano}-${doisDig(mes)}`;
-  select.innerHTML = opcoesDeMes(mesVigente(), mesesComDados, aberto)
+  select.innerHTML = opcoesDeMes(mesInicial(), mesesComDados, aberto)
     .map(o => `<option value="${o.chave}"${o.chave === aberto ? ' selected' : ''}>${o.nome}${o.vazio ? ' · vazio' : ''}</option>`)
     .join('');
 }
