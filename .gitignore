@@ -1,0 +1,5 @@
+legado-apps-script/
+*.xlsx
+node_modules/
+.impeccable/
+.superpowers/
