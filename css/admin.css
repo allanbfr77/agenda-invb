@@ -1,5 +1,9 @@
 /* Área de admin: usa base.css e acrescenta formulários, lista editável e importação. */
 body.admin { --acoes-h: 0px; }
+/* Cada tela empilha seus blocos com o mesmo respiro da página pública. */
+.tela { display: flex; flex-direction: column; gap: 18px; }
+.tela > .abertura { margin-bottom: 4px; }
+#imp-previa { display: flex; flex-direction: column; gap: 14px; }
 .tela[hidden], .topo__acoes[hidden], #imp-previa[hidden], .erro[hidden] { display: none; }
 
 /* ── Topo ── */
