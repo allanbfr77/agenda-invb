@@ -214,9 +214,6 @@ function cartao(ctx, m, x, y, h) {
 
 function cabecalho(ctx, ano, mes) {
   ctx.fillStyle = COR.escuro; ctx.fillRect(0, 0, W, HEAD);
-  ctx.save(); ctx.fillStyle = '#fff'; ctx.globalAlpha = .05;
-  ctx.beginPath(); ctx.arc(W - 40, -30, 250, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(W - 300, HEAD + 80, 160, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   ctx.fillStyle = COR.ouro; ctx.fillRect(0, HEAD - 8, W, 8);
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   fonte(ctx, 600, 20); espaco(ctx, 6); ctx.fillStyle = COR.ouro;
