@@ -1,7 +1,7 @@
 // Área de admin: login, editor do mês e importação.
 import { MESES, isoData } from './formato.js';
 import { agruparPorDia } from './agenda.js';
-import { mesInicial, INICIO_AGENDA } from './seletor-mes.js';
+import { mesInicial, INICIO_ADMIN } from './seletor-mes.js';
 import { criarMenuMeses } from './menu-meses.js';
 import {
   carregarMes, mesesComDados, salvarEvento, apagarEvento, reordenar, marcarSiteOficial,
@@ -57,7 +57,7 @@ async function verificarConta(usuario) {
   estado.meses = await mesesComDados();
   const m = location.hash.match(/^#(\d{4})-(\d{2})$/);
   if (m) irPara(Number(m[1]), Number(m[2]));
-  else { const [a, mm] = mesInicial().split('-').map(Number); irPara(a, mm); }
+  else { const [a, mm] = mesInicial(new Date(), INICIO_ADMIN).split('-').map(Number); irPara(a, mm); }
 }
 
 $('form-login').addEventListener('submit', async e => {
@@ -134,14 +134,14 @@ function desenhar() {
   }).join('');
 }
 
-const menuMeses = criarMenuMeses($('btn-meses'), $('menu-meses'), (a, m) => irPara(a, m));
+const menuMeses = criarMenuMeses($('btn-meses'), $('menu-meses'), (a, m) => irPara(a, m), INICIO_ADMIN);
 function desenharMeses() {
   $('meses-rotulo').textContent = `${MESES[estado.mes - 1]} ${estado.ano}`;
   menuMeses.desenhar(estado.meses, estado.ano, estado.mes);
 }
 
 async function irPara(ano, mes) {
-  const [ia, im] = INICIO_AGENDA.split('-').map(Number);
+  const [ia, im] = INICIO_ADMIN.split('-').map(Number);
   if (ano * 12 + mes < ia * 12 + im) { ano = ia; mes = im; }
   estado.ano = ano; estado.mes = mes;
   $('anterior').disabled = ano === ia && mes === im;

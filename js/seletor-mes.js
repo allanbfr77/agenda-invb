@@ -29,10 +29,13 @@ export function opcoesDeMes(vigente, mesesComDados, aberto) {
 /** Primeiro mês da agenda no site: nada antes disso aparece. */
 export const INICIO_AGENDA = '2027-01';
 
+/** O admin começa um mês antes: dezembro de 2026 existe só para o site oficial (caixinha "Site"). */
+export const INICIO_ADMIN = '2026-12';
+
 /** Mês em que a página abre e o menu começa: o vigente, mas nunca antes do início da agenda. */
-export function mesInicial(hoje = new Date()) {
+export function mesInicial(hoje = new Date(), inicio = INICIO_AGENDA) {
   const v = mesVigente(hoje);
-  return v < INICIO_AGENDA ? INICIO_AGENDA : v;
+  return v < inicio ? inicio : v;
 }
 
 /** Mês vigente, 'AAAA-MM', pela data do aparelho. */

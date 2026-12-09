@@ -60,3 +60,13 @@ test('menu: meses abreviados, separados por ano', () => {
   assert.deepEqual(g[1].meses.slice(0, 3).map(m => [m.chave, m.curto, m.nome, m.vazio]),
     [['2028-01', 'Jan', 'Janeiro 2028', false], ['2028-02', 'Fev', 'Fevereiro 2028', true], ['2028-03', 'Mar', 'Março 2028', true]]);
 });
+
+import { INICIO_ADMIN } from '../js/seletor-mes.js';
+
+test('admin começa em dezembro de 2026; a página pública, em janeiro de 2027', () => {
+  const hoje = new Date(2026, 11, 9);
+  assert.equal(mesInicial(hoje), '2027-01');
+  assert.equal(INICIO_ADMIN, '2026-12');
+  assert.equal(mesInicial(hoje, INICIO_ADMIN), '2026-12');
+  assert.equal(mesInicial(new Date(2027, 4, 1), INICIO_ADMIN), '2027-05');
+});

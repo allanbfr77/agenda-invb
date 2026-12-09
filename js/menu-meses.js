@@ -1,6 +1,6 @@
 // Menu de meses do título: painel próprio (no lugar do <select> nativo).
 // Listbox com grupos por ano; setas movem o foco, Enter escolhe, Esc fecha.
-import { opcoesDeMes, gruposPorAno, mesInicial } from './seletor-mes.js';
+import { opcoesDeMes, gruposPorAno, mesInicial, INICIO_AGENDA } from './seletor-mes.js';
 
 const doisDig = n => String(n).padStart(2, '0');
 
@@ -18,13 +18,13 @@ function vertical(lista, atual, dir) {
  * Liga o botão do título ao painel. `aoEscolher(ano, mes)` é chamado com o mês escolhido.
  * Devolve `desenhar(mesesComDados, ano, mes)`, para atualizar as opções.
  */
-export function criarMenuMeses(botao, painel, aoEscolher) {
+export function criarMenuMeses(botao, painel, aoEscolher, inicio = INICIO_AGENDA) {
   const itens = () => [...painel.querySelectorAll('[role="option"]')];
   const aberto = () => botao.getAttribute('aria-expanded') === 'true';
 
   function desenhar(mesesComDados, ano, mes) {
     const atual = `${ano}-${doisDig(mes)}`;
-    const opcoes = opcoesDeMes(mesInicial(), mesesComDados, atual);
+    const opcoes = opcoesDeMes(mesInicial(new Date(), inicio), mesesComDados, atual);
     const varios = new Set(opcoes.map(o => o.chave.slice(0, 4))).size > 1;
     painel.innerHTML = gruposPorAno(opcoes).map(g => `
       <div class="menu-meses__ano" role="group" aria-labelledby="menu-ano-${g.ano}">
