@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0C" />
+  <meta name="description" content="Agenda mensal da Igreja de Nova Vida em Botafogo." />
+  <title>Agenda · Nova Vida Botafogo</title>
+  <link rel="icon" type="image/png" href="assets/icone.png" />
+  <link rel="apple-touch-icon" href="assets/icone.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body>
+
+<header class="topo">
+  <a href="https://invbotafogo.com.br" aria-label="Igreja de Nova Vida em Botafogo — ir para o site">
+    <img src="assets/logo.png" alt="Nova Vida Botafogo" />
+  </a>
+  <a class="topo__link" href="https://invbotafogo.com.br">invbotafogo.com.br</a>
+</header>
+
+<main class="page">
+  <section class="abertura" aria-live="polite">
+    <div>
+      <span class="kicker">Agenda</span>
+      <h1 class="titulo-mes" id="titulo">—</h1>
+    </div>
+    <div class="setas">
+      <button class="seta" id="anterior" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="seta" id="proximo" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <p class="resumo" id="resumo"></p>
+  </section>
+
+  <nav class="meses" id="meses" aria-label="Meses"></nav>
+
+  <div class="opcoes">
+    <label class="switch">
+      <input type="checkbox" id="compacto" />
+      <span class="track" aria-hidden="true"></span>
+      Modo compacto
+    </label>
+  </div>
+
+  <p class="aviso" id="aviso" hidden></p>
+  <div id="conteudo"><div class="dias"><div class="carregando"></div><div class="carregando"></div></div></div>
+</main>
+
+<footer class="rodape">
+  <p>© <span id="ano-rodape">2027</span> Igreja de Nova Vida em Botafogo</p>
+  <p><a href="https://invbotafogo.com.br">invbotafogo.com.br</a></p>
+</footer>
+
+<div class="acoes">
+  <div class="acoes__inner">
+    <button class="btn btn-ouro" id="btn-imagem" disabled><i class="fa-solid fa-image"></i> Gerar imagem</button>
+    <button class="btn btn-vidro" id="btn-texto" disabled aria-label="Copiar como texto"><i class="fa-regular fa-copy"></i><span class="rotulo">Texto</span></button>
+    <button class="btn btn-vidro" id="btn-ics" disabled aria-label="Adicionar à agenda do celular"><i class="fa-regular fa-calendar-plus"></i><span class="rotulo">Agenda</span></button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="js/publico.js"></script>
+</body>
+</html>
