@@ -1,10 +1,23 @@
 // Acesso aos dados da agenda: Supabase, com cache no navegador.
 // Com ?mock na URL, usa os dados de tests/fixtures/2027.json em memória (para testes visuais).
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 export const modoMock = new URLSearchParams(location.search).has('mock');
-export const cliente = modoMock ? null : createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// A biblioteca do Supabase só é baixada quando precisa (admin). A página pública lê direto pela API REST.
+let _cliente;
+async function sb() {
+  _cliente ??= import('https://esm.sh/@supabase/supabase-js@2').then(m => m.createClient(SUPABASE_URL, SUPABASE_ANON_KEY));
+  return _cliente;
+}
+
+/** Leitura pública via PostgREST, sem biblioteca. */
+async function lerRest(consulta) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABELA}?${consulta}`, {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
 
 const TABELA = 'agenda_eventos';
 const CAMPOS = 'id,data,ordem,programacao,horario,descricao,observacao,site_oficial';
@@ -36,8 +49,7 @@ export async function carregarMes(ano, mes) {
     let eventos;
     if (modoMock) eventos = (await mock()).filter(e => e.data >= inicio && e.data < fim);
     else {
-      eventos = erroDe(await cliente.from(TABELA).select(CAMPOS)
-        .gte('data', inicio).lt('data', fim).order('data').order('ordem').order('id'));
+      eventos = await lerRest(`select=${CAMPOS}&data=gte.${inicio}&data=lt.${fim}&order=data,ordem,id`);
     }
     try { localStorage.setItem(chaveCache(ano, mes), JSON.stringify(eventos)); } catch { /* sem espaço: segue */ }
     return { eventos, doCache: false };
@@ -57,7 +69,7 @@ export function mesEmCache(ano, mes) {
 /** Meses que têm algo cadastrado, 'AAAA-MM', em ordem. */
 export async function mesesComDados() {
   try {
-    const linhas = modoMock ? await mock() : erroDe(await cliente.from(TABELA).select('data'));
+    const linhas = modoMock ? await mock() : await lerRest('select=data');
     const meses = [...new Set(linhas.map(l => l.data.slice(0, 7)))].sort();
     localStorage.setItem('agenda:meses', JSON.stringify(meses));
     return meses;
@@ -86,6 +98,7 @@ export async function salvarEvento(ev) {
     lista.push(novo);
     return novo;
   }
+  const cliente = await sb();
   const q = ev.id
     ? cliente.from(TABELA).update({ ...dados, atualizado_em: new Date().toISOString() }).eq('id', ev.id)
     : cliente.from(TABELA).insert(dados);
@@ -95,17 +108,18 @@ export async function salvarEvento(ev) {
 /** Marca ou desmarca a programação para aparecer no site oficial (invbotafogo.com.br). */
 export async function marcarSiteOficial(id, valor) {
   if (modoMock) { const lista = await mock(); lista.find(e => e.id === id).site_oficial = valor; return; }
-  erroDe(await cliente.from(TABELA).update({ site_oficial: valor }).eq('id', id));
+  erroDe(await (await sb()).from(TABELA).update({ site_oficial: valor }).eq('id', id));
 }
 
 export async function apagarEvento(id) {
   if (modoMock) { const lista = await mock(); lista.splice(lista.findIndex(e => e.id === id), 1); return; }
-  erroDe(await cliente.from(TABELA).delete().eq('id', id));
+  erroDe(await (await sb()).from(TABELA).delete().eq('id', id));
 }
 
 /** Grava a nova ordem dos eventos de um dia: ids na ordem desejada. */
 export async function reordenar(ids) {
   if (modoMock) { const lista = await mock(); ids.forEach((id, i) => { lista.find(e => e.id === id).ordem = i; }); return; }
+  const cliente = await sb();
   for (const [i, id] of ids.entries()) erroDe(await cliente.from(TABELA).update({ ordem: i }).eq('id', id));
 }
 
@@ -117,7 +131,7 @@ export async function substituirAno(ano, eventos) {
     memoria = [...resto, ...eventos.map(e => ({ id: proximoId++, ...limpar(e) }))];
     return eventos.length;
   }
-  return erroDe(await cliente.rpc('agenda_substituir_ano', { p_ano: ano, p_eventos: eventos.map(limpar) }));
+  return erroDe(await (await sb()).rpc('agenda_substituir_ano', { p_ano: ano, p_eventos: eventos.map(limpar) }));
 }
 
 // ── Sessão ──────────────────────────────────────────────────────────────
@@ -128,25 +142,25 @@ export async function entrar(email, senha) {
     sessionStorage.setItem('mock:email', email);
     return { email };
   }
-  const { data, error } = await cliente.auth.signInWithPassword({ email, password: senha });
+  const { data, error } = await (await sb()).auth.signInWithPassword({ email, password: senha });
   if (error) throw new Error('E-mail ou senha incorretos.');
   return data.user;
 }
 
 export async function sair() {
   if (modoMock) sessionStorage.removeItem('mock:email');
-  else await cliente.auth.signOut();
+  else await (await sb()).auth.signOut();
 }
 
 export async function sessaoAtual() {
   if (modoMock) { const email = sessionStorage.getItem('mock:email'); return email ? { email } : null; }
-  const { data } = await cliente.auth.getSession();
+  const { data } = await (await sb()).auth.getSession();
   return data.session?.user ?? null;
 }
 
 /** A conta logada está na lista de administradores? */
 export async function ehAdmin() {
   if (modoMock) return !sessionStorage.getItem('mock:email')?.startsWith('nao');
-  const { data, error } = await cliente.rpc('eh_admin');
+  const { data, error } = await (await sb()).rpc('eh_admin');
   return !error && data === true;
 }
