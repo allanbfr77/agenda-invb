@@ -14,7 +14,7 @@ const CW = W - 2 * P, DATA_W = 136, HORA_X = DATA_W + 28, HORA_W = 250, TIT_X = 
 
 const COR = {
   escuro: '#14100b', ouro: '#e0b232', ouroTinta: '#8a6508', fundo: '#f7f5ef', bege: '#f1ede1',
-  tinta: '#14100b', rotulo: '#3d382f', explicacao: '#6d675c', linha: '#ece7dc', tracejado: '#c9a64a',
+  tinta: '#14100b', rotulo: '#8a6508', explicacao: '#6d675c', linha: '#ece7dc', tracejado: '#c9a64a',
 };
 
 // ── Layout (puro) ───────────────────────────────────────────────────────
